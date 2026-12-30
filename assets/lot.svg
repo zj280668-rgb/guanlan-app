@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+<defs><linearGradient id="jar"><stop stop-color="#65251c"/><stop offset=".33" stop-color="#ca5c40"/><stop offset=".76" stop-color="#983326"/><stop offset="1" stop-color="#53241c"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#c18646"/><stop offset=".5" stop-color="#ffdc97"/><stop offset="1" stop-color="#cd8843"/></linearGradient>
+<g id="stick" stroke="#985022" stroke-width=".7"><rect width="9" height="75" rx="3" fill="url(#wood)"/><path d="M0 10V3Q4-3 9 3V10" fill="#ac3923"/><path d="M2 15H7M4 19V31M2 23H6"/></g></defs>
+<g transform="rotate(12 60 70)">
+<ellipse cx="61" cy="63" rx="33" ry="9" fill="#5c281c" stroke="#dca252" stroke-width="3"/>
+<use href="#stick" transform="translate(6 23) rotate(-27)"/><use href="#stick" transform="translate(27 11) rotate(-14)"/><use href="#stick" transform="translate(47 6) rotate(-6)"/><use href="#stick" transform="translate(66 15) rotate(4)"/><use href="#stick" transform="translate(85 6) rotate(15)"/><use href="#stick" transform="translate(103 20) rotate(25)"/><use href="#stick" transform="translate(20 32) rotate(-29)"/><use href="#stick" transform="translate(42 22) rotate(-12)"/><use href="#stick" transform="translate(68 23) rotate(6)"/><use href="#stick" transform="translate(87 28) rotate(20)"/>
+<path d="M28 62Q56 79 94 62L88 126Q64 139 34 126Z" fill="url(#jar)" stroke="#722813"/>
+<path d="M28 63Q56 79 94 63M29 69Q56 85 93 69M34 121Q64 134 88 121M34 126Q64 139 88 126" fill="none" stroke="#edc77e" stroke-width="2"/>
+<path d="M61 80 79 100 61 120 43 100Z" fill="#f8d798" stroke="#d4a043" stroke-width="2"/><text x="61" y="107" font-size="19" font-family="KaiTi,serif" text-anchor="middle" fill="#8f3321">签</text></g></svg>

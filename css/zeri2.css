@@ -1,0 +1,172 @@
+/* Folk date-choosing （民俗择日/择吉） assembled from approved mockup
+   (zeri C new): hero landscape + calligraphy, AI-card side art and
+   rank/tip ornaments cropped from the mockup in assets/zeri2/, layout
+   follows the mockup. Five-tab dock and AI banner keep existing site
+   styles. All figures are placeholder sample data (labelled 示例数据). */
+#panel-zeri{max-width:720px;margin:0 auto;color:#3d2c17}
+body:has(#panel-zeri.active) .scroll-art{display:none}
+body:has(#panel-zeri.active) #mast #brand{display:none}
+body:has(#panel-zeri.active) #mast{justify-content:flex-end}
+.zr2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* hero: mountains + 择吉 calligraphy + seal cropped from the mockup,
+   full bleed; sample date / bell covered, live date overlaid */
+.zr2-hero{position:relative;margin:2px -3.86% 4px}
+.zr2-hero>img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(black 92%,transparent);
+  mask-image:linear-gradient(black 92%,transparent)}
+.zr2-hero::before,.zr2-hero::after{content:"";position:absolute;z-index:1;border-radius:14px;
+  background:linear-gradient(180deg,#fbf7ec,#f8f2e2);
+  box-shadow:0 0 14px 11px #faf5ea;pointer-events:none}
+.zr2-hero::before{left:13.6%;top:0;width:32%;height:23%}
+.zr2-hero::after{right:0;top:0;width:15%;height:25%}
+.zr2-today{position:absolute;left:15.4%;top:3.2%;z-index:2;line-height:1.45}
+.zr2-today b{display:block;font:600 15px/1.3 "STKaiti","KaiTi",serif;
+  letter-spacing:2px;color:#33240f}
+.zr2-today b span{font-size:11px;color:#8a6a35}
+.zr2-today span{display:block;font-size:10.5px;letter-spacing:.5px;color:#5d4630;white-space:nowrap}
+.zr2-back{position:absolute;left:14px;top:56px;z-index:3;width:25px;height:25px;
+  border:1px solid #d9bd83;border-radius:50%;background:#fffaf0d9;color:#8a6a35;
+  font-size:16px;line-height:1;cursor:pointer}
+
+/* AI智能择吉 card: star panel + goddess/mountain cropped from mockup */
+.zr2-ai-card{position:relative;overflow:hidden;margin:0 0 14px;min-height:106px;
+  border:1px solid #c9a45c;border-radius:14px;
+  background:linear-gradient(100deg,#f3ead2,#faf3e0 45%,#f6ecd4);
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14}
+.zr2-ai-card::before,.zr2-ai-card::after{content:"";position:absolute;top:0;bottom:0;
+  background-size:cover;background-position:center;pointer-events:none}
+.zr2-ai-card::before{left:0;width:27%;background-image:url(../assets/zeri2/ai-left.webp);
+  -webkit-mask-image:linear-gradient(to right,black 76%,transparent);
+  mask-image:linear-gradient(to right,black 76%,transparent)}
+.zr2-ai-card::after{right:0;width:39%;background-image:url(../assets/zeri2/ai-right.webp);
+  -webkit-mask-image:linear-gradient(to right,transparent,black 13%);
+  mask-image:linear-gradient(to right,transparent,black 13%)}
+.zr2-ai-text{position:relative;z-index:1;padding:12px 10px 11px 27%}
+.zr2-ai-text h3{margin:0;font:700 24px/1.2 "STKaiti","KaiTi",serif;
+  letter-spacing:2px;color:#22332e;white-space:nowrap}
+.zr2-ai-text h3 em{font:700 24px Georgia,serif;font-style:normal;color:#a8843c;letter-spacing:1px}
+.zr2-ai-text p{margin:3px 0 0;font-size:11px;letter-spacing:1px;color:#5d4630;white-space:nowrap}
+.zr2-ai-btn{margin-top:8px;border:0;border-radius:99px;padding:5px 16px;cursor:pointer;
+  background:linear-gradient(180deg,#e6c887,#d3a95c);color:#4a3510;
+  font:600 11.5px "STKaiti","KaiTi",serif;letter-spacing:2px;
+  box-shadow:0 2px 6px #78521b30}
+
+/* section heads */
+.zr2-secthead{display:flex;align-items:flex-end;margin:0 2px 9px}
+.zr2-secthead h3{margin:0;padding-left:9px;border-left:3px solid #c9a45c;
+  font:700 19px/1.25 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.zr2-secthead>button{margin-left:auto;border:0;background:none;color:#6b5636;
+  font:12.5px "STKaiti","KaiTi",serif;letter-spacing:1px;cursor:pointer;padding:2px 0}
+.zr2-rankhead{margin-top:15px}
+.zr2-rankhead small{display:block;margin:2px 0 0 12px;font:8.5px Georgia,serif;
+  letter-spacing:2.6px;color:#8a6a35}
+.zr2-sample{margin-left:auto;flex:none;font-size:11px;letter-spacing:1px;color:#7a5a1e;
+  border:1px solid #d9bd83;border-radius:7px;padding:4px 9px;background:#f6ead0}
+
+/* matter chips */
+.zr2-chips{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 3px;scrollbar-width:none}
+.zr2-chips::-webkit-scrollbar{display:none}
+.zr2-extra{margin-top:4px}
+.zr2-extra[hidden]{display:none}
+.zr2-chip{flex:none;display:flex;align-items:center;gap:4px;padding:6px 7px;
+  border:1px solid #dcc493;border-radius:10px;background:#fffdf6e6;color:#4a3510;
+  font:13px "STKaiti","KaiTi",serif;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.zr2-chip svg{width:15px;height:15px;fill:none;stroke:#a8843c;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.zr2-chip.on{background:linear-gradient(180deg,#ecd29a,#dcb96f);border-color:#c9a45c;
+  box-shadow:0 2px 7px #78521b26;font-weight:700}
+.zr2-chip.on svg{stroke:#7a5a1e}
+
+/* month / range bar */
+.zr2-month{display:flex;align-items:center;gap:9px;margin:9px 2px 0;font-size:12.5px;
+  letter-spacing:1px;color:#5d4630}
+.zr2-month-label{display:flex;align-items:center;gap:6px;white-space:nowrap;
+  border:1px solid #e3cf9f;border-radius:8px;padding:4px 10px;background:#fffdf6b3}
+.zr2-month-label svg{width:15px;height:15px;fill:none;stroke:#a8843c;stroke-width:1.5}
+.zr2-month i{flex:1;border-top:1px dotted #cbb27f}
+.zr2-month button{border:0;background:none;color:#5d4630;cursor:pointer;padding:2px 0;
+  font:12.5px "STKaiti","KaiTi",serif;letter-spacing:1px;white-space:nowrap}
+
+/* auspicious-date rank cards */
+.zr2-list{list-style:none;margin:0;padding:0}
+.zr2-list li{margin:0 0 9px}
+.zr2-card{position:relative;display:flex;gap:9px;width:100%;text-align:left;cursor:pointer;
+  overflow:hidden;padding:11px 10px 11px 8px;color:#3d2c17;font-family:inherit;
+  border:1px solid #dcc493;border-radius:14px;
+  background:linear-gradient(172deg,rgba(255,250,240,.96),rgba(248,239,219,.93));
+  box-shadow:inset 0 0 0 3px #fff8ea,0 3px 9px #78521b12}
+.zr2-card::before{content:"";position:absolute;left:0;bottom:0;width:26%;height:56%;
+  background:url(../assets/zeri2/card-cloud.webp) left bottom/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.55;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,black,transparent);
+  mask-image:linear-gradient(to right,black,transparent)}
+.zr2-first::after{content:"";position:absolute;right:0;top:0;width:17%;height:100%;
+  background:url(../assets/zeri2/card-mount.webp) right center/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.65;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 55%);
+  mask-image:linear-gradient(to right,transparent,black 55%)}
+.zr2-card>*{position:relative;z-index:1}
+.zr2-rank{flex:none;width:42px;display:flex;flex-direction:column;align-items:center}
+.zr2-crown{width:19px;height:19px;fill:none;stroke:#b8934a;stroke-width:1.6;
+  stroke-linejoin:round}
+.zr2-rank b{font:700 29px/1.15 Georgia,serif;color:#6b5636}
+.zr2-first .zr2-rank b{color:#b07f2e}
+.zr2-zuiji{width:23px;height:auto;margin-top:-3px;mix-blend-mode:multiply;border-radius:50%}
+.zr2-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.zr2-date{font:700 18.5px/1.25 "STKaiti","KaiTi",serif;letter-spacing:1px;color:#33240f;white-space:nowrap}
+.zr2-date small{font-size:11.5px;font-weight:400;color:#6b5636;letter-spacing:1px}
+.zr2-lunar,.zr2-shen{margin-top:3px;font-size:11.5px;letter-spacing:.5px;color:#5d4630;white-space:nowrap}
+.zr2-yiji{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;width:calc(100% + 30px)}
+.zr2-pill{display:flex;align-items:center;gap:5px;border-radius:99px;padding:2px 8px 2px 3px;
+  background:#f1ead9;font-size:10px;letter-spacing:0;color:#4a3510;white-space:nowrap}
+.zr2-pill i{font-style:normal;width:17px;height:17px;border-radius:50%;display:grid;
+  place-items:center;font-size:10px}
+.zr2-yi{background:#cfe3d2;color:#3f6b4a}
+.zr2-ji{background:#f3d3cb;color:#9c3b2a}
+.zr2-score{flex:none;width:66px;height:66px;position:relative;text-align:center;align-self:center}
+.zr2-ring{position:absolute;inset:0;width:66px;height:66px;transform:rotate(-62deg)}
+.zr2-ring circle{fill:none;stroke-width:3.4}
+.zr2-ring-track{stroke:#eadfc6}
+.zr2-ring-arc{stroke:#b8934a;stroke-linecap:round}
+.zr2-score b{display:block;margin-top:13px;font:700 25px/1.1 Georgia,serif;color:#8a6a35}
+.zr2-score small{display:block;font-size:10px;letter-spacing:1px;color:#6b5636}
+.zr2-arrow{position:absolute;right:11px;bottom:7px;color:#a8843c;font-size:13px}
+
+/* tip card */
+.zr2-tip{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;
+  width:100%;overflow:hidden;margin:3px 0 12px;padding:13px 44px 12px;cursor:pointer;
+  border:1px solid #dcc493;border-radius:14px;color:#3d2c17;font-family:inherit;
+  background:linear-gradient(172deg,rgba(255,250,240,.96),rgba(248,239,219,.93));
+  box-shadow:inset 0 0 0 3px #fff8ea,0 3px 9px #78521b12}
+.zr2-tip::before{content:"";position:absolute;left:0;top:0;width:36%;height:100%;
+  background:url(../assets/zeri2/tip-mount.webp) left center/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.75;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,black 45%,transparent);
+  mask-image:linear-gradient(to right,black 45%,transparent)}
+.zr2-tip>*{position:relative;z-index:1}
+.zr2-tip strong{font:700 16px/1.3 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.zr2-tip strong span{color:#b8934a;font-size:11px}
+.zr2-tip>span{font-size:12px;letter-spacing:1px;color:#5d4630;white-space:nowrap}
+.zr2-tip img{position:absolute;right:15px;top:50%;transform:translateY(-50%);
+  width:20px;height:auto;mix-blend-mode:multiply;border-radius:3px}
+
+/* existing AI banner style (same as kline2) */
+#panel-zeri .zr2-ai{display:block;width:100%;padding:0;border:0;background:none;
+  margin:2px auto 4px;cursor:pointer}
+#panel-zeri .zr2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.zr2-note{margin:0 2px;font-size:11px;letter-spacing:1px;line-height:1.7;color:#a08a5f}
+
+.zr2-chip:focus-visible,.zr2-card:focus-visible,.zr2-tip:focus-visible,
+.zr2-back:focus-visible,.zr2-ai-btn:focus-visible,.zr2-secthead>button:focus-visible,
+.zr2-month button:focus-visible{outline:2px solid #b8934a;outline-offset:2px}
+
+@media (max-width:430px){
+  .zr2-today b{font-size:14px}
+  .zr2-ai-text{padding-left:26%}
+  .zr2-ai-text h3,.zr2-ai-text h3 em{font-size:22px}
+  .zr2-date{font-size:17.5px}
+  .zr2-score{width:60px;height:60px}
+  .zr2-ring{width:60px;height:60px}
+  .zr2-score b{margin-top:11px;font-size:23px}
+}

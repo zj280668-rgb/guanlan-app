@@ -1,0 +1,162 @@
+/* Daily Sign （每日求签） assembled from approved mockup （一签A): artwork
+   cropped from the mockup into assets/sign2/ (avatar, cranes, brush
+   title, sign-tube scene, seal, button icon), layout follows the
+   mockup, five-tab dock and AI banner are the existing site ones.
+   Real logic: one sign per day per profile (date + profile hash),
+   persisted in localStorage with per-profile history. */
+#panel-sign{max-width:720px;margin:0 auto;color:#3a2a18}
+body:has(#panel-sign.active) .scroll-art{display:none}
+body:has(#panel-sign.active) #mast #brand{display:none}
+body:has(#panel-sign.active) #mast{justify-content:flex-end}
+#panel-sign button{font-family:inherit;cursor:pointer;color:inherit}
+
+/* header: round mountain avatar + date block + bell, cranes behind */
+.sg2-head{position:relative;display:flex;align-items:center;gap:8px;
+  margin:26px max(-16px,calc(50% - 50vw)) 2px;padding:2px min(16px,calc(50vw - 50%)) 0;min-height:54px}
+.sg2-head::before{content:"";position:absolute;right:0;top:-24px;width:58%;height:86px;
+  background:url(../assets/sign2/head-mount.webp) right top/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.9;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 40%),linear-gradient(black 70%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,black 40%),linear-gradient(black 70%,transparent);
+  mask-composite:intersect}
+.sg2-back{position:relative;z-index:1;flex:none;width:24px;height:24px;
+  border:1px solid #d9bd83;border-radius:50%;background:#fffaf0d9;color:#8a6a35;
+  font-size:16px;line-height:1;padding:0}
+.sg2-avatar{position:relative;z-index:1;flex:none;width:46px;height:46px;border-radius:50%;
+  object-fit:cover;border:1px solid #c9a45c;box-shadow:0 0 0 2px #fff8ea,0 0 0 3px #d9bd83}
+.sg2-date{position:relative;z-index:1;min-width:0;line-height:1.35}
+.sg2-date b{display:flex;align-items:center;gap:6px;font:700 15px/1.2 var(--serif);
+  letter-spacing:2px;color:#33240f;white-space:nowrap}
+.sg2-sample{flex:none;font:9px var(--serif);letter-spacing:1px;color:#8e2418;
+  border:1px solid #c98a7a;border-radius:99px;padding:1px 5px;background:#fff6ec}
+.sg2-date span{display:block;font-size:11px;letter-spacing:1px;color:#5d4630;white-space:nowrap}
+.sg2-bell{position:relative;z-index:1;flex:none;margin-left:auto;width:32px;height:32px;padding:6px;
+  border:1px solid #d9bd83;border-radius:50%;background:#fffdf6e6;color:#8a6a35}
+.sg2-bell svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+@media (max-width:430px){
+  .sg2-head{gap:6px}
+  .sg2-avatar{width:42px;height:42px}
+  .sg2-date b{font-size:14px}
+  .sg2-date span{font-size:10.5px}
+  .sg2-bell{width:29px;height:29px;padding:5px}
+}
+
+/* hero: brush title crop + scene crop stacked seamlessly (same source),
+   real date pill covers the baked one; scene shakes on draw */
+.sg2-hero{position:relative;margin:0 max(-16px,calc(50% - 50vw))}
+.sg2-hero>img,.sg2-scene>img{display:block;width:100%;height:auto}
+.sg2-hero{margin-bottom:-6px;
+  -webkit-mask-image:linear-gradient(black 96%,transparent);
+  mask-image:linear-gradient(black 96%,transparent)}
+.sg2-pill{position:absolute;left:50%;top:35.9%;transform:translate(-50%,-50%);z-index:2;
+  display:flex;align-items:center;gap:5px;white-space:nowrap;
+  border:1px solid #d9bd83;border-radius:99px;padding:3px 12px;
+  background:rgba(255,250,240,.94);color:#5d4630;font-size:10.5px;letter-spacing:1px;
+  box-shadow:0 1px 4px #78521b14}
+.sg2-scene{position:relative}
+.sg2-scene>img{transform-origin:50% 88%}
+.sg2-scene.sg2-shaking>img{animation:sg2-shake .95s ease-in-out}
+@keyframes sg2-shake{
+  0%,100%{transform:rotate(0)}
+  15%{transform:rotate(-1.6deg)}30%{transform:rotate(1.4deg)}
+  45%{transform:rotate(-1.2deg)}60%{transform:rotate(1deg)}
+  75%{transform:rotate(-.6deg)}88%{transform:rotate(.3deg)}
+}
+.sg2-stick{position:absolute;left:53%;top:6%;width:7px;height:64px;border-radius:3px;
+  background:linear-gradient(180deg,#e8c98a,#c49a52);border:1px solid #a8843c;
+  opacity:0;pointer-events:none;z-index:2}
+.sg2-stick::after{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);
+  width:3px;height:34px;background:repeating-linear-gradient(180deg,#8e2418 0 5px,transparent 5px 9px)}
+.sg2-stick.sg2-falling{animation:sg2-fall 1s ease-in forwards}
+@keyframes sg2-fall{
+  0%{opacity:0;transform:translateY(-14px) rotate(6deg)}
+  25%{opacity:1}
+  70%{opacity:1;transform:translateY(74px) rotate(38deg)}
+  100%{opacity:0;transform:translateY(96px) rotate(52deg)}
+}
+.sg2-hint{margin:2px 0 10px;text-align:center;font-size:12.5px;letter-spacing:2px;color:#5d4630}
+
+/* gold draw button (mockup) */
+.sg2-draw{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;
+  width:82%;margin:0 auto;padding:10px 18px;border:1px solid #8a6420;border-radius:99px;
+  background:linear-gradient(180deg,#d9ab55,#b8862f 55%,#a5761f);color:#fff8ea;
+  box-shadow:inset 0 1px 0 #ffe9b8,inset 0 0 0 3px #c99b45,0 4px 12px #78521b33}
+.sg2-draw::before,.sg2-draw::after{content:"✦";position:absolute;top:50%;transform:translateY(-50%);
+  color:#c9a45c;font-size:15px}
+.sg2-draw::before{left:-34px}.sg2-draw::after{right:-34px}
+.sg2-draw img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;
+  border:1px solid #ffe9b8aa}
+.sg2-draw span{text-align:center;line-height:1.25}
+.sg2-draw b{display:block;font:400 27px/1.15 var(--brush);letter-spacing:6px;color:#fff8ea;
+  text-shadow:0 1px 2px #6b4a10}
+.sg2-draw small{font-size:10.5px;letter-spacing:3px;color:#ffeec4}
+.sg2-draw:disabled{opacity:.75;cursor:wait}
+.sg2-count{display:flex;align-items:center;gap:10px;margin:12px 2px 0;
+  font-size:11.5px;letter-spacing:1.5px;color:#6b5636}
+.sg2-count::before,.sg2-count::after{content:"";flex:1;height:1px;
+  background:linear-gradient(to right,transparent,#d9bd83,transparent)}
+.sg2-count::before{order:1}.sg2-count span{order:2}.sg2-count::after{order:3}
+.sg2-count button{order:4;flex:none;border:0;background:none;padding:2px 0;
+  font-size:11.5px;letter-spacing:1.5px;color:#5d4630}
+.sg2-record{margin:8px 2px 0;padding:8px 12px;border:1px dashed #d9bd83;border-radius:10px;
+  background:#fffaf0b3;font-size:11.5px;letter-spacing:1px;color:#6b5636;line-height:1.7}
+.sg2-record[hidden]{display:none}
+
+/* sign card （签文 · 示例） */
+.sg2-card{position:relative;margin:14px 0 12px;padding:14px 16px 14px;
+  border:1px solid #d9bd83;border-radius:14px;
+  background:linear-gradient(172deg,#fffdf6,#faf3e3 60%,#f8efdb);
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #e3cd9c,0 3px 10px #78521b14}
+.sg2-card-head{display:flex;align-items:center;justify-content:space-between}
+.sg2-card-head h3{margin:0;font:700 16px/1.2 var(--serif);letter-spacing:3px;color:#33240f;
+  border-bottom:2px solid #c9a45c;padding-bottom:3px}
+.sg2-no{font-size:11px;letter-spacing:2px;color:#6b5636;border:1px solid #d9bd83;
+  border-radius:99px;padding:2px 10px;background:#fffaf0}
+.sg2-no::after{content:" ✦";color:#c9a45c}
+.sg2-body{display:flex;gap:14px;align-items:center;margin-top:12px;transition:opacity .25s ease}
+.sg2-body.sg2-fading{opacity:.15}
+.sg2-level{position:relative;flex:none;width:104px;height:104px;border-radius:50%;
+  border:1px solid #c9a45c;box-shadow:inset 0 0 0 4px #fff8ea,inset 0 0 0 5px #e3cd9c;
+  display:flex;align-items:center;justify-content:center;background:#fffdf6}
+.sg2-level b{font:400 36px/1.12 var(--brush);letter-spacing:2px;color:#2e2010;text-align:center;
+  writing-mode:vertical-rl}
+.sg2-level img{position:absolute;right:-8px;bottom:-4px;width:24px;height:auto;
+  mix-blend-mode:multiply}
+.sg2-poem{flex:1;min-width:0;border-left:1px solid #e3cd9c;padding-left:16px}
+.sg2-poem p{margin:0;font:400 20px/1.55 var(--brush);letter-spacing:3px;color:#2e2010;white-space:nowrap}
+@media (max-width:430px){
+  .sg2-level{width:92px;height:92px}
+  .sg2-level b{font-size:32px}
+  .sg2-poem{padding-left:12px}
+  .sg2-poem p{font-size:18px;letter-spacing:2px}
+}
+.sg2-rows{margin-top:12px;border-top:1px solid #e3cd9c;padding-top:10px;
+  display:grid;gap:7px;font-size:11px;letter-spacing:0;white-space:nowrap;color:#5d4630;line-height:1.5}
+.sg2-rows div{display:flex;gap:8px;align-items:flex-start}
+.sg2-rows i{flex:none;width:20px;height:20px;border-radius:50%;font-style:normal;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:#a8843c;
+  background:#f3e5c3;border:1px solid #e3cd9c}
+.sg2-rows b{flex:none;font-weight:700;color:#3a2a18;letter-spacing:1px}
+.sg2-actions{display:flex;gap:12px;margin-top:14px}
+.sg2-actions button{flex:1;padding:9px 0;border-radius:99px;font-size:14px;letter-spacing:3px}
+.sg2-ai-btn{border:1px solid #c9a45c;background:#fffdf6;color:#5d4630}
+#panel-sign .sg2-share{border:1px solid #3a2a18;background:#3a2a18;color:#fff8ea}
+
+/* existing AI banner style (same as kline2) */
+#panel-sign .sg2-ai{display:block;width:100%;padding:0;border:0;background:none;
+  margin:2px auto 4px;cursor:pointer}
+#panel-sign .sg2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.sg2-note{margin:0 2px;font-size:11px;letter-spacing:1px;color:#a08a5f}
+.sg2-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,8px);z-index:60;
+  max-width:86vw;padding:8px 16px;border-radius:99px;background:#3a2a18e8;color:#fff3df;
+  font-size:12.5px;letter-spacing:1px;opacity:0;pointer-events:none;transition:.25s ease;
+  text-align:center}
+.sg2-toast.sg2-show{opacity:1;transform:translate(-50%,0)}
+#panel-sign button:focus-visible{outline:2px solid #a8843c;outline-offset:2px}
+
+/* real-data state: 每日一签 badge, drawn/locked draw button, record list */
+.sg2-sample.sg2-real{color:#3c5a44;border-color:#9db8a4;background:#eef5ee}
+.sg2-draw:disabled{opacity:.82;cursor:default;filter:saturate(.75)}
+.sg2-record small{color:#a08a5f}
+.sg2-bell[aria-pressed="true"]{color:#a53c2c;border-color:#c98a7a;background:#fff0e8}

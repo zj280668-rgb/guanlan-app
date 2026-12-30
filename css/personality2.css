@@ -1,0 +1,165 @@
+/* Eastern personality test assembled from approved mockup (personality C):
+   hero / stem icons / intro icons cropped from the mockup into
+   assets/personality2/, layout follows the mockup, five-tab dock and AI
+   banner are the existing site ones. Question bank is placeholder sample
+   content, labelled 占位题库 on the page. */
+#panel-personality{max-width:720px;margin:0 auto;color:#3d2c17}
+body:has(#panel-personality.active) .scroll-art{display:none}
+body:has(#panel-personality.active) #mast #brand{display:none}
+body:has(#panel-personality.active) #mast{justify-content:flex-end}
+.ps2-view[hidden]{display:none!important}
+.ps2-sample{flex:none;font-size:9.5px;letter-spacing:1px;color:#8e2418;
+  border:1px solid #c98a7a;border-radius:99px;padding:1px 6px;background:#fff6ec}
+
+/* hero: whole-card mockup crop (plum pavilion + title lettering) */
+.ps2-hero{position:relative;margin:27px 0 9px;border-radius:14px;overflow:hidden;
+  border:1px solid #d9bd83;box-shadow:0 3px 12px #78521b1a}
+.ps2-hero img{display:block;width:100%;height:auto}
+.ps2-back{position:absolute;left:9px;top:9px;z-index:2;width:27px;height:27px;
+  border:1px solid #d9bd83;border-radius:50%;background:#fffaf0d9;color:#8a6a35;
+  font-size:17px;line-height:1;cursor:pointer}
+
+/* ten stems atlas */
+.ps2-stems-head{display:flex;align-items:flex-end;margin:0 2px 7px}
+.ps2-stems-head h3{margin:0;font:700 19px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.ps2-stems-head small{display:block;margin-top:1px;font:8px Georgia,serif;letter-spacing:2.4px;color:#a8843c}
+.ps2-stems-head button{margin-left:auto;border:0;background:none;color:#6b5636;
+  font:12.5px "STKaiti","KaiTi",serif;letter-spacing:1px;cursor:pointer;padding:4px 0}
+.ps2-stems{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:0 0 9px}
+.ps2-stem{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0 0;
+  border:0;background:none;cursor:pointer;color:#3d2c17;font-family:inherit;border-radius:10px}
+.ps2-stem img{width:min(31px,100%);height:auto;aspect-ratio:1;border-radius:50%;
+  border:1px solid #e3cf9f;object-fit:cover}
+.ps2-stem b{font:700 16px/1.25 "STKaiti","KaiTi",serif}
+.ps2-stem small{font:7px Georgia,serif;letter-spacing:.6px;color:#a8843c}
+.ps2-stem[aria-pressed="true"] img{border-color:#8a4a6b;box-shadow:0 0 0 1.5px #b98aa5,0 2px 7px #5b2a4a30}
+.ps2-stem[aria-pressed="true"] b{color:#5b2a4a}
+.ps2-stem-detail{margin:-4px 0 12px;padding:9px 13px;border:1px solid #d9bd83;border-radius:11px;
+  background:linear-gradient(180deg,#fffaf0,#f8efdb);font-size:12.5px;line-height:1.7;color:#4a3820}
+.ps2-stem-detail[hidden]{display:none}
+.ps2-stem-detail b{font:700 15px "STKaiti","KaiTi",serif;letter-spacing:2px;color:#5b2a4a;margin-right:7px}
+.ps2-stem-detail span{color:#8a6a35;letter-spacing:1px}
+
+/* start button (gold capsule, mockup) */
+.ps2-start{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-height:50px;padding:7px 52px;border:1px solid #b8934a;border-radius:99px;cursor:pointer;
+  background:linear-gradient(180deg,#f0d9a4,#e3c07c 55%,#d9b26a);color:#4a3410;
+  box-shadow:inset 0 0 0 2px #fff3d6,inset 0 0 0 3px #c9a45c,0 3px 10px #78521b26;font-family:inherit}
+.ps2-start img{position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  height:36px;width:auto;mix-blend-mode:multiply;opacity:.55;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse,black 52%,transparent 74%);
+  mask-image:radial-gradient(ellipse,black 52%,transparent 74%)}
+.ps2-start b{font:700 21px/1.15 "STKaiti","KaiTi",serif;letter-spacing:6px;text-indent:6px}
+.ps2-start small{font:8px Georgia,serif;letter-spacing:3.4px;color:#7a5c22}
+.ps2-start i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;
+  width:32px;height:32px;border:1px solid #8a6a35;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.ps2-start-note{margin:6px 0 9px;text-align:center;font-size:11.5px;letter-spacing:2px;color:#6b5636}
+
+/* intro card */
+.ps2-intro{position:relative;overflow:hidden;margin:0 0 10px;padding:10px 15px 10px;
+  border:1px solid #d9bd83;border-radius:14px;
+  background:linear-gradient(180deg,#fffaf0f2,#f8efdbe8);
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #e3cf9f,0 3px 10px #78521b12}
+.ps2-intro .ps2-plum{position:absolute;right:6px;top:5px;width:52px;height:auto;
+  mix-blend-mode:multiply;opacity:.85;pointer-events:none}
+.ps2-intro-head{display:flex;align-items:center;gap:9px}
+.ps2-intro-head img{width:31px;height:31px;border-radius:50%;object-fit:cover;border:1px solid #e3cf9f}
+.ps2-intro-head h3{margin:0;font:700 17px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.ps2-intro-head small{display:block;font:7.5px Georgia,serif;letter-spacing:2.2px;color:#a8843c}
+.ps2-intro>p{margin:7px 0 2px;font-size:12.5px;line-height:1.65;color:#4a3820}
+.ps2-intro-cols{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 8px}
+.ps2-intro-cols>div{text-align:center;padding:0 4px;min-width:0}
+.ps2-intro-cols>div+div{border-left:1px solid #e3cf9f}
+.ps2-intro-cols img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid #e3cf9f}
+.ps2-intro-cols b{display:block;margin-top:3px;font:700 13.5px "STKaiti","KaiTi",serif;letter-spacing:2px}
+.ps2-intro-cols span{display:block;margin-top:1px;font-size:9px;line-height:1.45;letter-spacing:0;white-space:nowrap;color:#6b5636}
+.ps2-chips{display:flex;flex-wrap:wrap;gap:7px}
+.ps2-chips span{font-size:11px;letter-spacing:1px;color:#6b5636;background:#f3e7cd;
+  border:1px solid #e3cf9f;border-radius:99px;padding:3px 11px}
+
+/* existing AI banner style (same as kline2) */
+#panel-personality .ps2-ai{display:block;width:100%;padding:0;border:0;background:none;
+  margin:2px auto 4px;cursor:pointer}
+#panel-personality .ps2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.ps2-note{margin:0 2px;font-size:11px;letter-spacing:1px;color:#a08a5f}
+
+/* ---- quiz ---- */
+.ps2-quiz-head{display:flex;align-items:center;gap:8px;margin:32px 2px 9px}
+.ps2-quiz-head .ps2-back{position:static;flex:none}
+.ps2-quiz-head h3{margin:0;font:700 19px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.ps2-quiz-head small{display:block;font:8px Georgia,serif;letter-spacing:2.4px;color:#a8843c}
+.ps2-quiz-count{margin-left:auto;font:600 13px Georgia,serif;color:#8a6a35;white-space:nowrap}
+.ps2-progress{height:8px;border-radius:99px;background:#efe0c2;border:1px solid #e3cf9f;overflow:hidden;margin:0 2px 12px}
+.ps2-progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#b98aa5,#8a4a6b 55%,#b8934a);transition:width .3s ease}
+.ps2-qcard{position:relative;overflow:hidden;padding:16px 16px 14px;margin:0 0 12px;
+  border:1px solid #c9a45c;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,250,240,.94),rgba(248,239,219,.96) 42%),
+    url(../assets/personality2/plum-branch.webp) center top/cover no-repeat;
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14}
+.ps2-qmeta{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.ps2-qtag{font-size:10.5px;letter-spacing:2px;color:#f7e8ef;background:#5b2a4a;
+  border-radius:99px;padding:2px 10px}
+.ps2-qtext{margin:0;font:700 18px/1.65 "STKaiti","KaiTi",serif;letter-spacing:1px;color:#33240f}
+.ps2-opts{display:grid;gap:9px}
+.ps2-opt{display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;text-align:left;cursor:pointer;
+  border:1px solid #d9bd83;border-radius:12px;background:linear-gradient(180deg,#fffdf6,#faf1de);
+  color:#3d2c17;font:14px/1.55 inherit;letter-spacing:.5px;box-shadow:0 2px 6px #78521b10}
+.ps2-opt i{flex:none;font-style:normal;width:25px;height:25px;border:1px solid #c9a45c;border-radius:50%;
+  display:grid;place-items:center;font:600 12px Georgia,serif;color:#8a6a35;background:#fffaf0}
+.ps2-opt[aria-pressed="true"]{border-color:#8a4a6b;background:linear-gradient(180deg,#f7e8ef,#f3e2d8);
+  box-shadow:inset 0 0 0 1.5px #b98aa5,0 3px 9px #5b2a4a24}
+.ps2-opt[aria-pressed="true"] i{background:#5b2a4a;border-color:#5b2a4a;color:#f7e8ef}
+.ps2-quiz-foot{display:flex;align-items:center;gap:10px;margin:2px 2px 12px}
+.ps2-prev{border:1px solid #d9bd83;border-radius:99px;background:#fffaf0;color:#6b5636;
+  font:13px "STKaiti","KaiTi",serif;letter-spacing:2px;padding:7px 16px;cursor:pointer}
+.ps2-prev[disabled]{opacity:.4;cursor:default}
+.ps2-quiz-foot span{margin-left:auto;font-size:11px;letter-spacing:1px;color:#a08a5f}
+
+/* ---- result ---- */
+.ps2-result{position:relative;overflow:hidden;margin:32px 0 12px;padding:18px 16px 14px;
+  border:1px solid #c9a45c;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,250,240,.93),rgba(248,239,219,.94) 46%,rgba(248,239,219,.97)),
+    url(../assets/personality2/result-bg.webp) center top/cover no-repeat;
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14}
+.ps2-rhead{display:flex;align-items:center;gap:13px}
+.ps2-rhead>img{width:66px;height:66px;border-radius:50%;object-fit:cover;
+  border:1px solid #c9a45c;box-shadow:0 0 0 3px #fff8ea,0 3px 9px #78521b26}
+.ps2-rhead small{display:block;font-size:11px;letter-spacing:2px;color:#8a6a35}
+.ps2-rhead h3{margin:2px 0;font:700 23px/1.2 "STKaiti","KaiTi",serif;letter-spacing:1.5px;color:#33240f;white-space:nowrap}
+.ps2-rhead p{margin:0;font-size:12px;letter-spacing:1px;color:#6b5636}
+.ps2-rshare{margin-left:auto;text-align:center;flex:none}
+.ps2-rshare b{display:block;font:700 24px/1.1 Georgia,serif;color:#5b2a4a}
+.ps2-rshare span{font-size:10px;letter-spacing:2px;color:#8a6a35}
+.ps2-keywords{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 4px}
+.ps2-keywords span{font-size:11.5px;letter-spacing:2px;color:#5b2a4a;background:#f7e8efd9;
+  border:1px solid #d9a8c0;border-radius:99px;padding:3px 12px}
+.ps2-rsec{border-top:1px solid #e3cf9f;padding:10px 1px 2px;margin-top:9px}
+.ps2-rsec h4{margin:0 0 4px;font:700 15px "STKaiti","KaiTi",serif;letter-spacing:3px;color:#5b2a4a}
+.ps2-rsec p{margin:0;font-size:13.5px;line-height:1.8;color:#4a3820}
+.ps2-bars{display:grid;gap:6px;margin-top:6px}
+.ps2-bar{display:flex;align-items:center;gap:9px;font-size:12px;color:#6b5636}
+.ps2-bar b{flex:none;width:16px;font:700 13px "STKaiti","KaiTi",serif;color:#3d2c17}
+.ps2-bar i{flex:1;height:8px;border-radius:99px;background:#efe0c2;overflow:hidden}
+.ps2-bar i em{display:block;height:100%;border-radius:99px}
+.ps2-bar span{flex:none;width:38px;text-align:right;font:600 11px Georgia,serif}
+.ps2-top3{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.ps2-top3 span{font-size:12px;letter-spacing:1px;color:#6b5636;background:#fffaf0d9;
+  border:1px solid #d9bd83;border-radius:99px;padding:3px 12px}
+.ps2-top3 b{color:#5b2a4a}
+.ps2-result-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.ps2-result-btns button{min-height:46px;border-radius:99px;cursor:pointer;
+  font:700 15px "STKaiti","KaiTi",serif;letter-spacing:3px}
+.ps2-retake{border:1px solid #b8934a;color:#4a3410;
+  background:linear-gradient(180deg,#f0d9a4,#e3c07c 55%,#d9b26a);
+  box-shadow:inset 0 0 0 2px #fff3d6,0 3px 9px #78521b22}
+.ps2-home-btn{border:1px solid #d9bd83;background:#fffaf0;color:#6b5636}
+
+.ps2-stem:focus-visible,.ps2-start:focus-visible,.ps2-opt:focus-visible,.ps2-back:focus-visible,
+.ps2-prev:focus-visible,.ps2-result-btns button:focus-visible,.ps2-stems-head button:focus-visible{
+  outline:2px solid #8a4a6b;outline-offset:2px}
+@media (max-width:360px){
+  .ps2-stem b{font-size:14px}
+  .ps2-intro-cols span{font-size:9px}
+  .ps2-rhead h3{font-size:23px}
+}

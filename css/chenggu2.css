@@ -1,0 +1,185 @@
+/* Cheng Gu assembled from approved mockup (chenggu A): decoration cropped
+   from the mockup into assets/chenggu2/, cards restyled to the mockup,
+   bone-weight algorithm/data untouched (js/bone-locale.js renders, this
+   layer only rearranges). Bottom nav (five tabs) and AI banner keep the
+   existing site styles/assets. */
+#panel-chenggu .card{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none}
+#panel-chenggu .card>.card-title,#panel-chenggu .pageBrush,#panel-chenggu>.btn{display:none}
+body:has(#panel-chenggu.active) .scroll-art{display:none}
+.cg2-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#chengguHead{display:block;margin:30px -3.8% 0}
+#chengguHead img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(black 90%,transparent);mask-image:linear-gradient(black 90%,transparent)}
+
+/* title row: seal + 骨重命格 + dynamic date pill (mockup) */
+.cg2-title{display:flex;align-items:center;gap:10px;margin:2px 0 10px;color:#3d2c17;position:relative;z-index:1}
+.cg2-title .cg2-seal{width:21px;height:37px;object-fit:cover;border-radius:4px;mix-blend-mode:multiply;flex:none}
+.cg2-title h2{margin:0;font:700 27px/1.15 "STKaiti","KaiTi",serif;letter-spacing:5px;color:#33240f}
+.cg2-title small{display:block;margin-top:2px;font:8.5px Georgia,serif;letter-spacing:2.6px;color:#8a6a35}
+.cg2-pill{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;max-width:52%;
+  border:1px solid #c9a45c;border-radius:99px;padding:6px 14px 6px 11px;
+  background:linear-gradient(180deg,#fffdf6,#faf1de);box-shadow:inset 0 0 0 2px #fff8ea,0 2px 8px #78521b14}
+.cg2-pill svg{width:19px;height:19px;flex:none;color:#8a6a35}
+.cg2-pill b{display:block;font:700 13.5px/1.35 "STKaiti","KaiTi",serif;letter-spacing:1.5px;color:#3d2c17;white-space:nowrap}
+.cg2-pill span{display:block;font:11px/1.35 Georgia,"STKaiti",serif;letter-spacing:1px;color:#6b5636;white-space:nowrap}
+@media (max-width:430px){.cg2-title h2{font-size:24px;letter-spacing:4px}.cg2-pill b{font-size:12.5px}}
+
+/* compact birth form (existing fields, mockup card skin) */
+#panel-chenggu #chenggu-form{position:relative;margin:0 0 12px;padding:9px 14px 11px;
+  background:linear-gradient(165deg,#fffaf0,#f8efdb);border:1px solid #c9a45c;border-radius:12px;
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14;color:#3d2c17}
+#panel-chenggu .birth27{margin:0 0 6px;font-size:12.5px}
+#panel-chenggu .seg27 button{padding:3px 13px;font-size:12.5px;letter-spacing:2px;
+  border-color:#c9a45c;color:#6b5636;background:#fffdf6}
+#panel-chenggu .seg27 button[aria-pressed="true"]{background:#8e2418;border-color:#8e2418;color:#fff3df}
+#panel-chenggu .check27{font-size:12.5px;letter-spacing:1px;color:#6b5636}
+#panel-chenggu .cg-inputs,#panel-chenggu .cg-solar{display:grid;gap:9px;align-items:end;margin:0}
+#panel-chenggu .cg-inputs{grid-template-columns:1.35fr 1fr .82fr}
+#panel-chenggu .cg-solar{grid-template-columns:auto 1fr .85fr;margin-top:8px}
+#panel-chenggu .cg-solar .check27{grid-column:auto}
+#panel-chenggu .cg-inputs label:first-child{grid-column:1/-1}
+#panel-chenggu #chenggu-form label:not(.check27){font-size:11.5px;letter-spacing:2px;color:#8a6a35;min-width:0}
+#panel-chenggu #chenggu-form :is(.cg-inputs,.cg-solar,.lunar27) :is(input:not([type="checkbox"]),select){
+  display:block;width:100%;min-width:0;height:34px;margin-top:2px;padding:5px 8px;
+  background:#fffdf6;border:1px solid #d9bd83;border-radius:8px;color:#3d2c17;
+  font:600 14.5px Georgia,"STKaiti",serif}
+#panel-chenggu .cg-solar .check27{min-height:34px;margin:0;align-self:end;white-space:nowrap}
+#panel-chenggu .lunar27{margin-top:8px}
+#panel-chenggu #cg-location{font-size:12px;color:#a53c2c;min-height:0}
+#panel-chenggu #cg-location:not(:empty){margin-top:6px}
+#panel-chenggu .cg-actions{display:flex;gap:10px;margin:9px 0 0;justify-content:center}
+#panel-chenggu .cg-actions>*{flex:1 1 0;max-width:none}
+#panel-chenggu #cg-profile{padding:9px 4px;background:#fffdf6;border:1px solid #c9a45c;border-radius:99px;
+  color:#8e2418;font:700 14.5px "STKaiti","KaiTi",serif;letter-spacing:2px;cursor:pointer}
+#panel-chenggu #btn-chenggu{padding:9px 4px;background:linear-gradient(180deg,#bc4633,#93301f)!important;
+  border:1px solid #d9a45c;border-radius:99px;color:#fff3df;
+  font:700 16.5px/1.2 "STKaiti","KaiTi",serif;letter-spacing:5px;cursor:pointer;
+  box-shadow:0 5px 14px #93301f3d,inset 0 1px 0 #ffffff55}
+#panel-chenggu .cg-method{margin:0 2px 12px;font-size:12px;line-height:1.7;color:#8a6a35}
+#panel-chenggu .cg-method p{margin:0}
+#panel-chenggu .cg-method summary{cursor:pointer;letter-spacing:2px;color:#6b5636}
+#panel-chenggu .cg-method details p{margin-top:5px}
+
+/* shared mockup card skin */
+.cg2-card{position:relative;overflow:hidden;margin:0 0 12px;padding:14px 16px 15px;
+  background:linear-gradient(165deg,#fffaf0,#f8efdb);border:1px solid #c9a45c;border-radius:12px;
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14;color:#3d2c17;text-align:center}
+
+/* main bone-weight card */
+.cg2-main::before,.cg2-main::after{content:"";position:absolute;top:0;bottom:0;width:30%;
+  background:url(../assets/chenggu2/mount.webp) left bottom/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+.cg2-main::before{left:0;
+  -webkit-mask-image:linear-gradient(to right,black 35%,transparent);mask-image:linear-gradient(to right,black 35%,transparent)}
+.cg2-main::after{right:0;transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(to right,black 35%,transparent);mask-image:linear-gradient(to right,black 35%,transparent)}
+.cg2-main>*{position:relative;z-index:1}
+.cg2-eyebrow{margin:0;font:9.5px Georgia,serif;letter-spacing:4px;color:#8a6a35}
+.cg2-eyebrow::before,.cg2-eyebrow::after{content:"—";margin:0 10px;color:#c9a45c}
+.cg2-totalrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 0}
+.cg2-big{font:700 62px/1.15 Georgia,"STKaiti",serif;color:#33240f;letter-spacing:1px;white-space:nowrap}
+.cg2-big b{font-weight:700;background:linear-gradient(180deg,#8a6a35,#33240f 72%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.cg2-big i{font:700 34px "STKaiti","KaiTi",serif;font-style:normal;color:#8a6a35;margin:0 3px 0 1px}
+html[lang="en"] .cg2-big i{font:700 17px Georgia,serif;letter-spacing:0}
+.cg2-big .cg2-qian b{background:linear-gradient(180deg,#d9a45c,#a8843c 75%);
+  -webkit-background-clip:text;background-clip:text}
+.cg2-scale{width:56px;height:63px;object-fit:cover;border-radius:50%;mix-blend-mode:multiply;flex:none}
+.cg2-vert{writing-mode:vertical-rl;font:700 14px "STKaiti","KaiTi",serif;letter-spacing:5px;color:#6b5636;
+  border:1px solid #d9bd83;border-radius:99px;padding:9px 4px;background:#fffdf6aa;flex:none}
+.cg2-grade{display:inline-block;margin:4px auto 0;padding:5px 22px 6px;
+  background:linear-gradient(180deg,#f3dfae,#e8cf96);border:1px solid #c9a45c;border-radius:8px;
+  box-shadow:inset 0 0 0 2px #fff8ea66;color:#5d4315}
+.cg2-grade b{font:700 16.5px "STKaiti","KaiTi",serif;letter-spacing:3px}
+.cg2-grade small{display:block;font:7.5px Georgia,serif;letter-spacing:2px;color:#8a6a35;margin-top:1px}
+.cg2-saying{margin:9px 0 0;font:600 14.5px/1.6 "STKaiti","KaiTi",serif;letter-spacing:2px;color:#3d2c17}
+.cg2-saying small{display:block;margin-top:2px;font:10.5px/1.55 Georgia,serif;letter-spacing:.4px;color:#8a6a35}
+.cg2-feats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:11px;padding-top:10px;
+  border-top:1px solid #e3cf9f}
+.cg2-feats>div{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 2px}
+.cg2-feats>div+div{border-left:1px solid #e3cf9f}
+.cg2-feats img{width:25px;height:22px;object-fit:cover;mix-blend-mode:multiply;flex:none;
+  -webkit-mask-image:radial-gradient(ellipse,black 55%,transparent 78%);mask-image:radial-gradient(ellipse,black 55%,transparent 78%)}
+.cg2-feats b{display:block;font:700 13px/1.3 "STKaiti","KaiTi",serif;letter-spacing:2px;color:#3d2c17;white-space:nowrap}
+.cg2-feats small{display:block;font:8.5px Georgia,serif;letter-spacing:.6px;color:#a8843c;white-space:nowrap}
+.cg2-basis{margin:10px 0 0;font-size:11px;line-height:1.7;letter-spacing:1px;color:#a08a5f}
+.cg2-basis .cg-meta{margin:0;font-size:11px;color:#a08a5f}
+.cg2-empty .cg2-big{color:#c9b183}
+.cg2-empty .cg2-big b{background:none;-webkit-text-fill-color:#c9b183;color:#c9b183}
+.cg2-empty-hint{margin:6px 0 2px;font:600 14px "STKaiti","KaiTi",serif;letter-spacing:3px;color:#8a6a35}
+.cg2-empty-hint small{display:block;margin-top:3px;font:9.5px Georgia,serif;letter-spacing:2px;color:#a8843c}
+
+/* fortune verse card */
+.cg2-poem{text-align:center;padding:16px 18px 13px}
+.cg2-poem::after{content:"";position:absolute;right:0;bottom:0;width:24%;height:72%;
+  background:url(../assets/chenggu2/bamboo.webp) right bottom/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.65;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 55%),linear-gradient(transparent,black 35%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,black 55%),linear-gradient(transparent,black 35%);
+  mask-composite:intersect}
+.cg2-poem>*{position:relative;z-index:1}
+.cg2-poem-label{position:absolute;left:14px;top:13px;display:flex;align-items:center;gap:6px;
+  border:1px solid #d9bd83;border-radius:6px;padding:4px 9px;background:#fffdf6aa;text-align:left}
+.cg2-poem-label img{width:21px;height:19px;object-fit:cover;mix-blend-mode:multiply}
+.cg2-poem-label b{display:block;font:700 13.5px/1.3 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#3d2c17}
+.cg2-poem-label small{display:block;font:7px Georgia,serif;letter-spacing:1.8px;color:#a8843c}
+#panel-chenggu #chenggu-result .cg-verse{margin:8px auto 0;padding:0;background:none;border:0;
+  box-shadow:none;font:400 23px/1.72 Brush,"STKaiti","KaiTi",serif;
+  letter-spacing:3px;color:#2e2010}
+#panel-chenggu #chenggu-result .cg-gloss{max-width:32em;margin:9px auto 0;text-align:center;
+  font-size:12.5px;line-height:1.8;color:#6b5636}
+.cg2-poem-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:11px;
+  font-size:11px;letter-spacing:2px;color:#8a6a35}
+.cg2-poem-foot img{width:24px;height:37px;object-fit:cover;border-radius:3px;mix-blend-mode:multiply}
+@media (max-width:430px){
+  .cg2-poem-label{left:9px;top:10px;padding:2px 6px;gap:3px}
+  .cg2-poem-label img{width:14px;height:13px}
+  .cg2-poem-label b{font-size:11px;letter-spacing:1px}
+  #panel-chenggu #chenggu-result .cg-verse{font-size:21.5px;margin-left:70px}
+}
+
+/* four pillars breakdown */
+.cg2-pillars-head{display:flex;align-items:center;gap:8px;margin:14px 2px 9px;color:#3d2c17}
+.cg2-pillars-head img{width:24px;height:20px;object-fit:cover;mix-blend-mode:multiply}
+.cg2-pillars-head h3{margin:0;font:700 19px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.cg2-pillars-head small{display:block;margin-top:1px;font:8px Georgia,serif;letter-spacing:2px;color:#a8843c}
+.cg2-detail{margin-left:auto;padding:2px 0;background:none;border:0;cursor:pointer;
+  font-size:12.5px;letter-spacing:2px;color:#6b5636;white-space:nowrap}
+.cg2-detail span{font:11px Georgia,serif;color:#a8843c;margin-left:8px}
+#panel-chenggu #chenggu-result .cg-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;margin:0;padding:0;border:0;text-align:center}
+#panel-chenggu #chenggu-result .cg-parts>div{position:relative;overflow:hidden;padding:9px 2px 10px;
+  background:linear-gradient(170deg,#fffdf6,#f9f0dc);border:1px solid #d9bd83;border-radius:9px;
+  box-shadow:inset 0 0 0 2px #fff8ea;color:#3d2c17;min-width:0}
+#panel-chenggu #chenggu-result .cg-parts>div+div{border-left:1px solid #d9bd83}
+#panel-chenggu #chenggu-result .cg-parts>div.cg2-day{border-color:#c9a45c;
+  background:linear-gradient(170deg,#fdf3d7,#f3e2b6);box-shadow:inset 0 0 0 2px #fff8ea,0 3px 10px #78521b22}
+.cg2-pico{display:block;width:30px;height:17px;object-fit:cover;mix-blend-mode:multiply;margin:0 auto 3px;
+  -webkit-mask-image:radial-gradient(ellipse,black 55%,transparent 78%);mask-image:radial-gradient(ellipse,black 55%,transparent 78%)}
+.cg2-ptitle{display:block;font:700 15.5px/1.3 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.cg2-pen{display:block;font:6.5px Georgia,serif;letter-spacing:1.2px;color:#a8843c;margin-top:1px;white-space:nowrap}
+#panel-chenggu #chenggu-result .cg-parts dd{margin:6px auto 0;font:inherit;color:#3d2c17}
+#panel-chenggu #chenggu-result .cg-parts dd>span{display:block;font:700 20px/1.3 "STKaiti","KaiTi",serif;
+  letter-spacing:2px;color:#2e2010}
+html[lang="en"] #panel-chenggu #chenggu-result .cg-parts dd>span{font:700 13.5px Georgia,serif;letter-spacing:0}
+#panel-chenggu #chenggu-result .cg-parts dd>small{display:inline-block;margin-top:5px;padding:1px 8px;
+  font:700 12.5px "STKaiti","KaiTi",serif;letter-spacing:1px;color:#a8843c}
+#panel-chenggu #chenggu-result .cg-parts>div.cg2-day dd>small{
+  background:linear-gradient(180deg,#c9a45c,#a8843c);border-radius:99px;color:#fff8ea}
+.cg2-phrase{display:block;margin-top:5px;font:600 11px/1.4 "STKaiti","KaiTi",serif;letter-spacing:1.5px;color:#6b5636}
+#panel-chenggu #chenggu-result .cg2-phrase small{display:block;margin-top:1px;padding:0;background:none;
+  font:7px Georgia,serif;letter-spacing:0;color:#a08a5f;white-space:nowrap}
+.cg2-sum{margin:10px 2px 0;text-align:center;font:600 12.5px "STKaiti","KaiTi",serif;
+  letter-spacing:1.5px;color:#6b5636}
+.cg2-sum::before,.cg2-sum::after{content:"◆";margin:0 9px;font-size:7px;color:#c9a45c;vertical-align:2px}
+.cg2-tools{margin-top:12px;text-align:center}
+.cg2-tools .cg-meta{margin:0 0 9px;font-size:11.5px;line-height:1.7;color:#a08a5f}
+#panel-chenggu #chenggu-result{margin:0;padding:0;border:0;background:none;box-shadow:none;text-align:left}
+#panel-chenggu #chenggu-result .copy27{justify-content:center;margin:0}
+#panel-chenggu #chenggu-result .ai-reading{text-align:left}
+
+/* existing AI banner (same asset/style as liuyao2) */
+#panel-chenggu .cg2-ai{display:block;width:100%;padding:0;border:0;background:none;margin:14px auto 4px;cursor:pointer}
+#panel-chenggu .cg2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.cg2-note{margin:0 2px;font-size:11px;letter-spacing:1px;color:#a08a5f}

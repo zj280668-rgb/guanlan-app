@@ -1,0 +1,66 @@
+#calHero,.calRows {display:none}
+#panel-huangli .wearGuide {padding:0;overflow:hidden;background:#fcf6eb;color:#62422b;border:1px solid #e8d7be}
+#panel-huangli .wearGuide:after {display:none}
+#panel-huangli .wearGuide summary {display:block;text-align:center;font:12px/2.2 var(--serif);cursor:pointer}
+.wearArt {display:block;aspect-ratio:917/213;background:url(../assets/cal3/wear.webp) center 81.5%/100% auto}
+body[data-theme=parchment]:lang(zh):has(#panel-huangli.active) .scroll-art {display:none}
+body[data-theme=parchment]:lang(zh) #panel-huangli {
+ & .pageBrush,& #almanacDate,& .wearTitle {display:none}
+ & .card:first-of-type {container-type:inline-size}
+ & #calHero {display:block;color:#513720;font-family:var(--serif)}
+ & .calScene {margin-inline:-3.8%;position:relative;height:max(72cqw,244px);background:#fbf5eb;isolation:isolate}
+ & .calScene:before,& .calScene:after {content:"";position:absolute;inset:0;background:url(../assets/cal3/bg-top.webp) center top/100% auto no-repeat;z-index:-1}
+ & .calScene:before {
+ mask-image:linear-gradient(to right,transparent 29%,black 43% 61%,transparent 65%),linear-gradient(transparent 22%,black 34% 90%,transparent 96%);
+ mask-composite:intersect}
+ & .calScene:after {
+ clip-path:polygon(0 73%,40% 73%,40% 35%,41% 35%,41% 0,80% 0,80% 10%,82% 10%,82% 29%,100% 29%,100% 35%,62% 35%,62% 95%,0 95%);
+ mask-image:linear-gradient(black 90%,transparent 95%)}
+ & .solarInfo {position:absolute;left:5%;top:33%;font:500 3.1cqw/1.48 var(--serif)}
+ & .solarInfo:before {content:"";position:absolute;left:-1cqw;bottom:100%;width:29cqw;height:9cqw;background:url(../assets/cal3/bg-top.webp) 3% 14%/107.6cqw auto no-repeat;transform:translateY(-3cqw);clip-path:inset(0 0 12% 0)}
+ & .solarInfo b {display:block;font:600 5.4cqw/1.3 var(--serif)}
+ & .solarInfo em {display:inline-block;font:3cqw/1.5 var(--serif);background:#bb5032;color:white;border-radius:20px;padding-inline:2cqw;margin:1cqw 0}
+ & .lunarInfo {position:absolute;right:6%;bottom:5%;writing-mode:vertical-rl;display:flex;flex-direction:column;align-items:center;letter-spacing:.25em}
+ & .lunarInfo strong {font:17cqw/1 var(--brush);letter-spacing:0;line-height:1.05;background:linear-gradient(55deg,#36251b 35%,#bc9053);background-clip:text;color:transparent}
+ & .lunarInfo span {font:4.2cqw/1.4 var(--serif);margin-top:6cqw}
+ & .lunarInfo i {background:#a63419;color:white;border:3px double #fff9;font:3cqw/1.3 var(--serif);padding:2px 0;border-radius:5px}
+ & .calFacts {display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;text-align:center;font:3.1cqw/1.55 var(--serif);padding:1.6cqw 0;background:#fcf6ec;position:relative}
+ & .calFacts:before {content:"";position:absolute;inset:-3cqw 0 auto;height:3cqw;background:url(../assets/cal3/mid.webp) center 2%/100% auto}
+ & .calFacts div+div {border-left:1px solid #ead8bf}
+ & .calFacts b {display:block;font-weight:500}
+ & :is(.cal-grid,.cal-week,.cal-head) {background:#fcf6ec;margin:0;padding:0 4px}
+ & .cal-head {height:36px;border-top:1px solid #ebdbc7;border-radius:0}
+ & #cal-title {order:-1;font:600 15px var(--serif);margin-right:auto}
+ & .cal-week {height:22px;border-bottom:1px solid #ebdbc7}
+ & .cal-grid {gap:0;padding-bottom:6px}
+ & .cal-cell {aspect-ratio:auto;height:clamp(36px,10.8cqw,55px);min-height:0;padding:0}
+ & .cal-cell .c-sol {font:600 15px/19px var(--serif)}
+ & .cal-cell:is(:nth-child(7n),:nth-child(7n+1)) .c-sol {color:#995223}
+ & .cal-cell.sel {background:none}
+ & .cal-cell.sel .c-sol {background:radial-gradient(#dc5925,#aa3217);border-radius:50%;width:23px;line-height:23px;box-shadow:0 1px 6px #c5562499;text-align:center}
+ & .cal-cell.sel .c-sub {color:#9f461a!important}
+ & #cal-day-detail {display:grid;grid-template-columns:1fr 1fr;gap:2%;padding:0;margin:6px 0;background:none;box-shadow:none;border:none}
+ & #cal-day-detail .dd-items {display:none}
+ & #cal-day-detail .dd-top {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ & #cal-day-detail .dd-yiji {display:block;padding:7px 10px;margin:0;border:1px solid #e9d7bf;border-radius:9px;background:#fcf6ec;position:relative;overflow:hidden}
+ & .dd-yiji:before {content:"";position:absolute;right:0;top:0;width:35%;aspect-ratio:.65;background:url(../assets/cal3/wear.webp) 39.5% 8%/590% auto no-repeat}
+ & .dd-yiji:last-child:before {background-position:100% 8%}
+ & .dd-col {display:block;padding:0;position:relative}
+ & .dd-col .dd-tag {font:600 14px var(--serif);color:#563c28;background:none;display:inline;width:auto;height:auto;padding:0}
+ & .dd-tag:after {content:" · Auspicious";font:12px Georgia}
+ & .dd-tag.ji:after {content:" · Inauspicious"}
+ & .calRows {display:block;font:500 3.25cqw/1.8 var(--serif);color:#513720}
+ & .calRows div:before {content:"";display:inline-block;width:3.9cqw;height:4cqw;vertical-align:middle;margin-right:1.5cqw;background:url(../assets/cal3/wear.webp) 2.6% 20%/100cqw auto}
+ & .dd-yiji:last-child .calRows div:before {background-position-x:56%}
+ & .calRows div:nth-child(2):before {background-position-y:26.8%}
+ & .calRows div:nth-child(3):before {background-position-y:34.6%}
+ & .calRows div:nth-child(4):before {background-position-y:42.6%}
+ & .cal-grid:has(> :nth-child(36).other) .cal-cell:nth-child(n+36) {display:none}
+ & .cal-cell.other {opacity:.55}
+ & .solarInfo:after {content:"CHINESE PERPETUAL CALENDAR";position:absolute;top:-3.8cqw;left:0;font:1.45cqw Arial;letter-spacing:.1em;color:#876c47;background:#fbf5eb;width:33cqw}
+ & .calFacts:before {mask-image:linear-gradient(to right,#000 20%,transparent 78%)}
+ & .cal-head .d44-back {border-radius:20px;font:12px var(--serif);height:25px;padding:0 12px}
+ & .cal-head .cal-nav {height:28px;width:30px}
+ & .calAI {margin:6px auto 12px}
+}
+#panel-huangli .wearGuide {display:block;border-radius:10px}

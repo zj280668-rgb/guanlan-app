@@ -1,0 +1,148 @@
+/* BaZi Life Manual （八字人生说明书） assembled from approved mockup
+   (说明书 A): decoration cropped from the mockup in assets/manual2/
+   (hero landscape, calligraphy title, cover side panel, chapter icons),
+   layout follows the mockup. Five-tab dock and AI banner keep existing
+   site styles. With a profile the cover/chapters are generated from its four pillars;
+   without one it falls back to labelled 示例 sample data. */
+#panel-manual{max-width:720px;margin:0 auto;color:#3d2c17}
+body:has(#panel-manual.active) .scroll-art{display:none}
+body:has(#panel-manual.active) #mast #brand{display:none}
+body:has(#panel-manual.active) #mast{justify-content:flex-end}
+
+/* hero: brand row + calligraphy title over cropped landscape */
+.mn2-hero{position:relative;margin:12px -14px 9px;padding:0 16px}
+.mn2-hero-art{position:absolute;right:0;top:-26px;width:58%;height:auto;max-width:430px;
+  mix-blend-mode:multiply;opacity:.96;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 42%),linear-gradient(black 82%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,black 42%),linear-gradient(black 82%,transparent);
+  mask-composite:intersect}
+.mn2-brand{position:relative;z-index:1;display:flex;align-items:center;gap:8px}
+.mn2-brand img{width:31px;height:31px;border-radius:50%;mix-blend-mode:multiply}
+.mn2-brand small{display:block;font:8px Georgia,serif;letter-spacing:2.6px;color:#4a5d4f}
+.mn2-brand b{display:flex;align-items:center;gap:5px;font:400 21px/1.1 var(--brush);
+  letter-spacing:3px;color:#23402f}
+.mn2-brand i{font:9px/1.15 "STKaiti","KaiTi",serif;font-style:normal;color:#fff6ea;
+  background:#a63a2a;border-radius:3px;padding:2px 2.5px;letter-spacing:1px}
+.mn2-title{position:relative;z-index:1;display:block;width:134px;height:auto;margin:1px 0 0 -4px;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(to right,black 93%,transparent),linear-gradient(black 94%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,black 93%,transparent),linear-gradient(black 94%,transparent);
+  mask-composite:intersect}
+.mn2-sub{position:relative;z-index:1;margin:0;font-size:11.5px;line-height:1.4;letter-spacing:2.5px;
+  color:#4c3a22}
+.mn2-sub::before,.mn2-sub::after{content:"—";color:#b8934a;margin:0 5px}
+.mn2-sub::before{margin-left:0}
+.mn2-pillrow{position:relative;z-index:1;display:flex;align-items:center;gap:7px;margin-top:6px}
+.mn2-pill{border:1px solid #c9a45c;border-radius:99px;padding:2px 10px;line-height:1.45;
+  background:rgba(255,250,240,.82);font-size:10.5px;letter-spacing:1.5px;color:#5d4630}
+.mn2-pill b{color:#8a6a35;font-weight:400}
+.mn2-pill span{font:9px Georgia,serif;letter-spacing:1.6px}
+.mn2-sample{font-size:9.5px;letter-spacing:1px;color:#8e2418;border:1px solid #c98a7a;
+  border-radius:99px;padding:2px 7px;background:#fff6ec}
+
+/* report cover card: real text left, cropped side panel right */
+.mn2-cover{position:relative;display:flex;overflow:hidden;margin:0 0 10px;
+  border:1px solid #c9a45c;border-radius:14px;
+  background:linear-gradient(172deg,rgba(255,250,240,.96),rgba(248,239,219,.94));
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #e3cf9f,0 3px 10px #78521b14}
+.mn2-cover-main{flex:1;min-width:0;padding:9px 9px 7px 14px}
+.mn2-cover-main>small{display:flex;align-items:center;gap:8px;font:8.5px Georgia,serif;
+  letter-spacing:2.6px;color:#a8843c}
+.mn2-cover-main>small::after{content:"";width:34px;border-top:1px solid #d9bd83}
+.mn2-cover-main h2{margin:3px 0 0;font:700 22px/1.12 "STKaiti","KaiTi",serif;
+  letter-spacing:3px;color:#33240f}
+.mn2-cover-main h2+span{display:block;font:10.5px Georgia,serif;letter-spacing:1.2px;
+  color:#6b5636;margin-top:1px}
+.mn2-meta{display:flex;align-items:flex-end;gap:8px;margin:5px 0 5px;white-space:nowrap;line-height:1.25}
+.mn2-meta div small{display:block;font-size:9px;line-height:1.3;letter-spacing:1px;color:#8a6a35}
+.mn2-meta div b{font:600 10px/1.3 Georgia,serif;color:#3d2c17;letter-spacing:.2px}
+.mn2-meta em{font-style:normal;font-size:9.5px;letter-spacing:.5px;color:#5d4630;
+  border:1px solid #d9bd83;border-radius:99px;padding:2px 7px;background:#fffdf6}
+.mn2-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mn2-pillar{border:1px solid #e0cda1;border-radius:8px;padding:4px 1px;line-height:1.2;text-align:center;
+  background:rgba(255,253,246,.72)}
+.mn2-pillar small{display:block;font-size:10.5px;letter-spacing:2px;color:#5d4630;line-height:1.15}
+.mn2-pillar small i{display:block;font:6.5px/1.25 Georgia,serif;font-style:normal;letter-spacing:1.4px;
+  color:#a8843c}
+.mn2-pillar b{display:block;margin:1px 0 2px;font:700 18px/1.08 "STKaiti","KaiTi",serif;
+  letter-spacing:1px;color:#33240f}
+.mn2-pillar span{display:inline-block;font-size:8.5px;line-height:1.4;letter-spacing:1px;color:#6b5636;
+  background:#f3e8cf;border-radius:99px;padding:0 5px}
+.mn2-cover-foot{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:6px;
+  font-size:10px;line-height:1.4;letter-spacing:1px;color:#4c3a22}
+.mn2-cover-foot i{font-style:normal;color:#a8843c;margin-right:4px}
+.mn2-cover-side{position:relative;flex:none;width:39%;max-width:240px;
+  background:url(../assets/manual2/cover-side.webp) 70% center/cover no-repeat}
+.mn2-cover-side button{position:absolute;left:9%;bottom:6.5%;width:76%;height:12%;
+  border:0;border-radius:99px;background:transparent;cursor:pointer;padding:0}
+.mn2-cover-side button:focus-visible{outline:2px solid #23402f;outline-offset:2px}
+
+/* chapter directory */
+.mn2-ch-head{display:flex;align-items:baseline;gap:9px;margin:0 2px 8px}
+.mn2-ch-head h3{margin:0;font:700 20px/1.2 "STKaiti","KaiTi",serif;letter-spacing:2.5px;
+  color:#33240f;white-space:nowrap}
+.mn2-ch-head small{font:8px Georgia,serif;letter-spacing:2px;color:#a8843c;white-space:nowrap}
+.mn2-ch-head i{flex:none;width:16px;border-top:1px solid #d9bd83;align-self:center}
+.mn2-ch-head span{margin-left:auto;font-size:10.5px;letter-spacing:1px;color:#6b5636;
+  white-space:nowrap}
+.mn2-ch-head span b{color:#b8934a;font-weight:400}
+.mn2-ch-head button{border:0;background:none;padding:4px 0 4px 4px;cursor:pointer;
+  font:12px "STKaiti","KaiTi",serif;letter-spacing:1px;color:#5d4630;white-space:nowrap}
+.mn2-ch{position:relative;overflow:hidden;margin:0 0 7px;border:1px solid #e0cda1;
+  border-radius:12px;background:linear-gradient(172deg,rgba(255,250,240,.96),rgba(250,243,227,.94));
+  box-shadow:0 2px 7px #78521b10}
+.mn2-ch-head-btn{position:relative;z-index:1;display:flex;align-items:center;gap:11px;
+  width:100%;padding:6px 13px;border:0;background:none;cursor:pointer;text-align:left;
+  font-family:inherit;color:#3d2c17}
+.mn2-ch-head-btn img{flex:none;width:40px;height:40px;border-radius:50%;mix-blend-mode:multiply}
+.mn2-ch-txt{flex:1;min-width:0}
+.mn2-ch-txt b{display:block;font:700 16.5px/1.12 "STKaiti","KaiTi",serif;letter-spacing:2px;
+  color:#33240f}
+.mn2-ch-txt small{display:block;font:8px Georgia,serif;letter-spacing:2.2px;color:#a8843c;
+  margin:1px 0 2px}
+.mn2-ch-txt span{display:block;font-size:10px;line-height:1.35;letter-spacing:.5px;color:#6b5636;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn2-ch-side{flex:none;width:96px;text-align:right}
+.mn2-ch-side em{display:flex;align-items:center;justify-content:flex-end;gap:5px;
+  font:10.5px Georgia,serif;font-style:normal;color:#6b5636}
+.mn2-chev{display:grid;place-items:center;width:17px;height:17px;border:1px solid #d9bd83;
+  border-radius:50%;color:#8a6a35;font-size:12px;line-height:1;transition:transform .25s}
+.mn2-ch.open .mn2-chev{transform:rotate(90deg)}
+.mn2-bar{display:block;height:2.5px;border-radius:99px;margin:5px 0 2px;
+  background:linear-gradient(to right,#b8934a 72%,#eadfc4 72%)}
+.mn2-ch-side small{font-size:9px;line-height:1.25;letter-spacing:1.5px;color:#a08a5f}
+.mn2-water{position:absolute;right:-3px;top:50%;transform:translateY(-52%);z-index:0;
+  font:50px/1 var(--brush);color:#e0c891;opacity:.72;pointer-events:none}
+.mn2-ch-body{position:relative;z-index:1;border-top:1px dashed #e0cda1;
+  margin:0 13px;padding:10px 2px 12px 54px;font-size:12.5px;line-height:1.75;color:#4c3a22}
+.mn2-ch-body[hidden]{display:none}
+.mn2-ch-body p{margin:0 0 5px}
+.mn2-ch-body b{color:#8e2418;font-weight:400;letter-spacing:1px}
+.mn2-ch-body ul{margin:2px 0 6px;padding-left:16px}
+.mn2-ch-body li{margin:1px 0}
+.mn2-ch-body small{color:#a08a5f;letter-spacing:.5px}
+.mn2-ch-head-btn:focus-visible,.mn2-ch-head button:focus-visible{outline:2px solid #8a6a35;
+  outline-offset:2px}
+
+/* existing AI banner style (same as kline2) */
+#panel-manual .mn2-ai{display:block;width:100%;padding:0;border:0;background:none;
+  margin:4px auto 4px;cursor:pointer}
+#panel-manual .mn2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.mn2-note{margin:0 2px;font-size:11px;letter-spacing:1px;color:#a08a5f}
+@media (max-width:380px){
+  .mn2-meta{gap:6px}
+  .mn2-meta div b{font-size:9.5px}
+  .mn2-pillar b{font-size:17px}
+  .mn2-ch-side{width:82px}
+  .mn2-ch-body{padding-left:8px}
+}
+
+/* real-data state: 档案生成 badge + fill-in entry */
+.mn2-sample.mn2-real{color:#3c5a44;border-color:#9db8a4;background:#eef5ee}
+.mn2-cta{display:block;margin:9px auto 2px;padding:8px 18px;border:1px solid #c9a45c;
+  border-radius:99px;background:linear-gradient(160deg,#eed9ab,#dcbd82);
+  font:13px "STKaiti","KaiTi",serif;letter-spacing:1.5px;color:#4a3517;cursor:pointer}
+.mn2-cta[hidden]{display:none}
+.mn2-cta:focus-visible{outline:2px solid #8a6a35;outline-offset:2px}

@@ -1,0 +1,28 @@
+/* Ziwei assembled from approved mockup: decoration image, twelve palaces dynamic */
+#ziweiHead{display:block;margin:0 -3.8% 4px}
+#ziweiHead img{display:block;width:100%;height:auto}
+#panel-ziwei .card{background:linear-gradient(165deg,#fffaf0,#f8efdb);border:1px solid #c9a45c;border-radius:12px;box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14;padding:12px}
+#panel-ziwei .card-title{display:none}
+#panel-ziwei input,#panel-ziwei select{background:#fffdf6!important;border:1px solid #d9bd83!important;border-radius:8px;color:#3d2c17}
+#panel-ziwei label{color:#6b5636;letter-spacing:1px}
+#panel-ziwei .btn{background:linear-gradient(135deg,#a8843c,#c9a45c);border:1px solid #8a6a35;color:#fff8ea;letter-spacing:3px;border-radius:99px}
+#panel-ziwei .result-box{background:none;border:0;box-shadow:none;padding:6px 0}
+#panel-ziwei .result-box>h3{display:none}
+#panel-ziwei .result-grid{gap:0;border:1px solid #c9a45c;border-radius:10px;overflow:hidden;background:#fffaf0}
+#panel-ziwei .result-item{border:0;border-right:1px solid #e3cf9f;background:none;padding:8px 4px;text-align:center}
+#panel-ziwei .result-item .label{font-size:10px;color:#8a6a35;letter-spacing:2px}
+#panel-ziwei .result-item .value{font-size:13px;color:#3d2c17;font-weight:700}
+#panel-ziwei .ziwei-chart{gap:0!important;border:1px solid #b8934a;background:#fdf6e3}
+#panel-ziwei .ziwei-chart>div{position:relative;border:0!important;border-right:1px solid #d9bd83!important;border-bottom:1px solid #d9bd83!important;border-radius:0!important;background:linear-gradient(160deg,#fffaf0,#f7ecd7)!important;padding:20px 3px 6px!important;min-height:104px;text-align:center}
+#panel-ziwei .ziwei-chart>div>div:nth-child(1){position:absolute;top:5px;left:6px;font-size:11px;letter-spacing:1px;color:#3d2c17!important}
+#panel-ziwei .ziwei-chart>div>div:nth-child(2){position:absolute;top:5px;right:6px;font-size:11px;color:#8a6a35!important}
+#panel-ziwei .ziwei-chart>div>div:nth-child(3){font-size:15px;font-weight:700;letter-spacing:2px;color:#2e2110!important;line-height:1.7}
+#panel-ziwei .ziwei-chart>div>div:nth-child(n+4){font-size:10px!important;line-height:1.6}
+#panel-ziwei .ziwei-chart>div:last-child{background:radial-gradient(circle at 50% 38%,#fffdf6,#f3e3bd)!important;padding:14px 8px!important;justify-content:center}
+#panel-ziwei .ziwei-chart>div:last-child strong{font-size:17px;letter-spacing:4px;color:#3d2c17!important}
+#panel-ziwei .ziwei-chart>div:last-child span{font-size:11px;color:#6b5636}
+#panel-ziwei .tag{border:1px solid #c9a45c;background:#fffaf0;color:#6b5636;border-radius:99px}
+#panel-ziwei h4{color:#3d2c17!important}
+#panel-ziwei .ziwei-mini-card,#panel-ziwei .ziwei-rich-section{background:#fffaf0;border:1px solid #d9bd83;border-radius:10px}
+#panel-ziwei .pageBrush,#panel-ziwei>.btn-secondary{display:none!important}
+#panel-ziwei .ziwei-chart>div>div:nth-child(1){max-width:58%;white-space:nowrap;overflow:hidden}

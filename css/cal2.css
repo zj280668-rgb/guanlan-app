@@ -1,0 +1,75 @@
+/* Keep the pine and inscription, masking the sample UI printed on the artwork. */
+body:has(#panel-huangli.active) .scroll-art {
+  background: url(../assets/cal2/bg-top.webp) center top/100% auto no-repeat;
+  width:min(100%, 650px);
+  height:auto;
+  aspect-ratio:1008/595;
+  left:50%;
+  transform:translateX(-50%);
+  mask-image:linear-gradient(to right,transparent 50%, black 61%),
+    linear-gradient(transparent 21%, black 28% 91%, transparent 100%);
+  mask-composite:intersect;
+}
+#panel-huangli .pageBrush {
+  background:none;
+  text-align:left;
+  padding:40px 0 0 7px;
+  font-size:26px;
+  height:82px;
+}
+#panel-huangli #almanacDate {
+  display:block;
+  position:relative;
+  padding:0 6px;
+  margin-bottom:15px;
+}
+#panel-huangli #almanacDate small {font:16px var(--serif);color:var(--gold)}
+#almanacDate small::before, #almanacDate small::after {
+  content:""; display:inline-block; width:26px; margin:0 7px;
+  vertical-align:middle;border-top:1px solid var(--edge);
+}
+#panel-huangli #almanacDate strong {
+  font:700 clamp(34px,10.8vw,54px)/1.25 var(--serif);
+  letter-spacing:-.045em;
+}
+#panel-huangli #almanacDate span {
+  display:inline-block;margin:5px 0 0;
+  border:1px solid var(--edge);
+}
+#panel-huangli #cal-day-detail, #panel-huangli .silks {
+  border-radius:12px;
+  box-shadow:0 3px 10px #7246140e,inset 0 0 0 3px #fff5,inset 0 0 0 4px #bc914e26;
+}
+body[data-theme=parchment] #panel-huangli :is(#cal-day-detail,.silks) {
+  background:linear-gradient(115deg,#fffaf1ed,#f7f0e4db),url(../assets/rice.webp);
+  color:#433322;
+}
+#panel-huangli #cal-day-detail .dd-items {color:inherit}
+#panel-huangli .wearTitle {margin:14px 0 8px;color:var(--head)}
+#panel-huangli .wearNote {display:none}
+#panel-huangli .silks {padding:10px 14px 13px}
+#panel-huangli .tones i {
+  height:23px;
+  box-shadow:inset 0 0 0 1px #50301e24,inset 0 2px 3px #fff4,0 2px 3px #59371924;
+}
+#panel-huangli .tones span {gap:2px}
+#panel-huangli .silks p:last-of-type {
+  border:1px solid var(--edge);border-radius:18px;padding:3px 5px;
+  font-size:12px;
+}
+#panel-huangli .calAI {
+  display:block;width:100%;padding:0;border:0;background:none;margin:20px auto 36px;cursor:pointer;
+}
+/* Mountain wash from the lower right of the verse card in wear.webp. */
+#panel-huangli .silks {position:relative;isolation:isolate}
+#panel-huangli .silks::after {
+  content:"";position:absolute;right:3px;top:4px;z-index:-1;pointer-events:none;
+  width:26%;aspect-ratio:1.45;
+  background:url(../assets/cal2/wear.webp) 99% 52% / 500% auto no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000),linear-gradient(transparent,black 45%,transparent);
+  mask-composite:intersect;opacity:.68;
+}
+#panel-huangli #almanacDate strong {-webkit-text-stroke:.65px}
+body[data-theme=parchment] #panel-huangli :is(.dd-sol,.dd-gz,.tones span,.silks p) {color:#594533}
+#panel-huangli .calAI img {display:block;width:100%;height:auto}
+#panel-huangli .calAI img {clip-path:inset(4% 0 9% round 10px)}

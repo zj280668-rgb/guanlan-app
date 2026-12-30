@@ -1,0 +1,110 @@
+/* Bottom five-tab nav, user reference style. Icons tightly cropped,
+   background removed and recoloured deep-gold (assets/nav2/). */
+@media screen {
+  body[data-theme] { padding-bottom: calc(132px + var(--safe-base, 0px)); }
+  body #dock {
+    height: calc(90px + var(--safe-base, 0px));
+    padding: 0 max(0px, calc(50% - 335px)) calc(6px + var(--safe-base, 0px));
+    background:
+      radial-gradient(150px 54px at 50% -8px, #fdf8ec 62%, transparent 63%),
+      linear-gradient(180deg, #fbf4e2, #f3e6c9);
+    border: 0;
+    border-top: 1px solid #c9a45c;
+    box-shadow: 0 -3px 14px #8a64241f, inset 0 1px 0 #fff9;
+    overflow: visible;
+  }
+  body #dock button {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    padding: 0 0 6px;
+    font: 13.5px/1.2 var(--serif);
+    letter-spacing: .18em;
+    text-indent: .18em;
+    color: #5d4630;
+    background: none;
+    overflow: visible;
+  }
+  body #dock button img.nav2-ic {
+    height: 46px;
+    width: auto;
+    max-width: 58px;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  body #dock button[aria-current="page"] { color: #9a6d24; font-weight: 600; }
+  body #dock [aria-current="page"]::after {
+    content: ""; position: absolute; bottom: 0; left: 50%;
+    transform: translateX(-50%); width: 20px; height: 2.5px;
+    border-radius: 2px; background: #b8893b;
+  }
+  /* centre raised gold compass disc, clear of its label */
+  body #dock #deepButton { gap: 11px; padding-bottom: 6px; color: #4c3822; }
+  body #dock #deepButton img.nav2-ic {
+    height: 66px; width: 66px; max-width: none;
+    border-radius: 50%; object-fit: cover;
+    margin-top: -43px; transform: translateY(-7px);
+    border: 2px solid #e8d9b4;
+    box-shadow: 0 4px 12px #8a642455, 0 0 0 1px #c9a45c;
+    background: #f7ecd2;
+  }
+  body #dock #deepButton span {
+    font-size: 13px; letter-spacing: .02em; text-indent: 0;
+    line-height: 1.2; white-space: nowrap; font-weight: 600;
+  }
+  body #dock #deepButton[aria-current="page"]::after { display: none; }
+
+  /* 玄黑 ink: dark dock, pale-gold text, lifted gold icons.
+     Palette follows landscape.css ink (--bg-card #1d2229, --gold #ebc78e). */
+  body[data-theme="ink"] #dock {
+    background:
+      radial-gradient(150px 54px at 50% -8px, #232a33 62%, transparent 63%),
+      linear-gradient(180deg, #1c2129, #12161d);
+    border-top-color: #8a7148;
+    box-shadow: 0 -3px 14px #000000a6, inset 0 1px 0 #ffffff14;
+  }
+  body[data-theme="ink"] #dock button { color: #d9cfba; }
+  body[data-theme="ink"] #dock button[aria-current="page"] { color: #ebc78e; }
+  body[data-theme="ink"] #dock [aria-current="page"]::after { background: #d9b26a; }
+  body[data-theme="ink"] #dock button img.nav2-ic {
+    filter: brightness(1.22) saturate(.9) contrast(1.04);
+  }
+  body[data-theme="ink"] #dock button[aria-current="page"] img.nav2-ic {
+    filter: brightness(1.42) saturate(.95) contrast(1.04);
+  }
+  body[data-theme="ink"] #dock #deepButton { color: #f2e2bc; }
+  body[data-theme="ink"] #dock #deepButton img.nav2-ic {
+    filter: brightness(1.06) saturate(.95);
+    border-color: #6e5836;
+    box-shadow: 0 4px 12px #0000008c, 0 0 0 1px #b9985c;
+    background: #1d2229;
+  }
+
+  /* 青黛 light: pale-teal dock, deep-teal text, gold icons cooled to teal.
+     Palette follows landscape.css light (--head #193b3b, --gold #3a6059). */
+  body[data-theme="light"] #dock {
+    background:
+      radial-gradient(150px 54px at 50% -8px, #f4faf5 62%, transparent 63%),
+      linear-gradient(180deg, #eef5ef, #d9e7de);
+    border-top-color: #86a99d;
+    box-shadow: 0 -3px 14px #37534f24, inset 0 1px 0 #ffffffaa;
+  }
+  body[data-theme="light"] #dock button { color: #3d5a55; }
+  body[data-theme="light"] #dock button[aria-current="page"] { color: #1e5a4c; }
+  body[data-theme="light"] #dock [aria-current="page"]::after { background: #2e7a67; }
+  body[data-theme="light"] #dock button img.nav2-ic {
+    filter: sepia(.55) hue-rotate(118deg) saturate(.62) brightness(.94) contrast(1.03);
+  }
+  body[data-theme="light"] #dock button[aria-current="page"] img.nav2-ic {
+    filter: sepia(.6) hue-rotate(118deg) saturate(.85) brightness(.9) contrast(1.05);
+  }
+  body[data-theme="light"] #dock #deepButton { color: #244a44; }
+  body[data-theme="light"] #dock #deepButton img.nav2-ic {
+    filter: saturate(.82) brightness(1.03) hue-rotate(6deg);
+    border-color: #cfe0d6;
+    box-shadow: 0 4px 12px #37534f40, 0 0 0 1px #86a99d;
+    background: #eef5ef;
+  }
+}

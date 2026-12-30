@@ -1,0 +1,164 @@
+/* 前世今生 assembled from approved mockup (前世 B): hero lettering /
+   landscape, timeline art, medallions, story-card art and quote strip
+   cropped from the mockup into assets/pastlife2/ (baked labels covered
+   or veiled, real text overlaid), layout follows the mockup. Five-tab
+   dock and AI banner keep existing site styles. Entertainment story generated deterministically from the current
+   profile, labelled 娱乐故事； labelled 示例 sample only without a profile. */
+#panel-pastlife{max-width:720px;margin:0 auto;color:#3d2c17}
+body:has(#panel-pastlife.active) .scroll-art{display:none}
+body:has(#panel-pastlife.active) #mast{display:none}
+.pl2-sample{flex:none;font-size:9.5px;letter-spacing:1px;color:#8e2418;
+  border:1px solid #c98a7a;border-radius:99px;padding:1px 6px;background:#fff6ec}
+
+/* hero: whole top of the mockup (brush title, seal, cranes, scholar,
+   landscape); back / rules / identity pill are real controls over it */
+.pl2-hero{position:relative;margin:6px -3.88% 2px}
+.pl2-hero>img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(black 92%,transparent);
+  mask-image:linear-gradient(black 92%,transparent)}
+.pl2-sr{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap}
+.pl2-back,.pl2-rules-btn{position:absolute;top:4%;border:0;background:none;
+  cursor:pointer;padding:0;border-radius:50%}
+.pl2-back{left:1.6%;width:10%;height:15%}
+.pl2-rules-btn{left:88.5%;width:10.5%;height:24%;border-radius:14px}
+.pl2-back:focus-visible,.pl2-rules-btn:focus-visible{
+  outline:2px solid #a8843c;outline-offset:2px}
+/* identity pill covers the baked one at the same spot (mockup %) */
+.pl2-pill{position:absolute;left:57.2%;top:68.6%;width:40.9%;height:22.5%;
+  display:flex;align-items:center;gap:6px;padding:4px 10px 4px 9px;
+  border:1px solid #d9bd83;border-radius:99px;cursor:pointer;text-align:left;
+  background:linear-gradient(180deg,rgba(255,250,238,.97),rgba(248,238,218,.95));
+  box-shadow:0 2px 8px #78521b1f;font-family:inherit;color:#3d2c17}
+.pl2-pill img{flex:none;width:min(21px,5.4vw);height:min(21px,5.4vw);object-fit:cover;
+  border-radius:50%;mix-blend-mode:multiply}
+.pl2-pill b{display:block;font:700 clamp(10px,3.2vw,12.5px)/1.3 "STKaiti","KaiTi",serif;
+  letter-spacing:.8px;white-space:nowrap}
+.pl2-pill span{display:block;font-size:clamp(8.5px,2.56vw,10px);letter-spacing:1px;
+  color:#6b5636;white-space:nowrap;margin-top:1px}
+.pl2-pill:focus-visible{outline:2px solid #a8843c;outline-offset:2px}
+@media (min-width:769px){.pl2-hero{margin-inline:0}
+  .pl2-pill b{font-size:17px}.pl2-pill span{font-size:12.5px}
+  .pl2-pill img{width:32px;height:32px}}
+@media (max-width:360px){.pl2-pill{gap:4px;padding-inline:7px}
+  .pl2-card{padding-inline:7px}}
+
+/* 解读规则 expandable (placeholder copy) */
+.pl2-rules{margin:4px 2px 10px;padding:11px 14px;border:1px solid #d9bd83;
+  border-radius:12px;background:linear-gradient(172deg,#fffaf0,#f8efdb);
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #e3cf9f}
+.pl2-rules[hidden]{display:none}
+.pl2-rules h3{margin:0 0 5px;font:700 15px "STKaiti","KaiTi",serif;letter-spacing:2px}
+.pl2-rules p{margin:0;font-size:12px;line-height:1.8;color:#5d4630;letter-spacing:.5px}
+
+/* section heads */
+.pl2-head{display:flex;align-items:flex-end;gap:8px;margin:8px 2px 8px}
+.pl2-head h3{margin:0;padding-left:9px;border-left:3px solid #c9a45c;
+  font:700 19px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.pl2-head h3 small{display:block;margin-top:2px;font:8.5px Georgia,serif;
+  letter-spacing:2.4px;color:#8a6a35;font-weight:400}
+.pl2-head .pl2-more{margin-left:auto;border:0;background:none;color:#6b5636;
+  font:13px "STKaiti","KaiTi",serif;letter-spacing:1px;cursor:pointer;padding:4px 0}
+.pl2-head .pl2-sample{margin-left:auto}
+.pl2-head .pl2-sample+.pl2-more{margin-left:0}
+
+/* 命途回响 timeline card */
+.pl2-timeline{position:relative;overflow:hidden;padding:12px 12px 9px;
+  border:1px solid #c9a45c;border-radius:14px;
+  background:linear-gradient(172deg,#fffaf0,#f9f0dc 60%,#f6ead2);
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14}
+.pl2-timeline::before{content:"";position:absolute;right:0;bottom:0;
+  width:56%;height:88%;pointer-events:none;
+  background:url(../assets/pastlife2/timeline-art.webp) right bottom/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.92;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 46%),linear-gradient(black 82%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,black 46%),linear-gradient(black 82%,transparent);
+  mask-composite:intersect}
+.pl2-entry{position:relative;z-index:1;display:grid;
+  grid-template-columns:35px 1fr;column-gap:9px}
+.pl2-entry+.pl2-entry{margin-top:13px}
+.pl2-rail{position:relative;display:flex;flex-direction:column;align-items:center}
+.pl2-rail img{flex:none;width:34px;height:34px;object-fit:cover;
+  border-radius:50%;mix-blend-mode:multiply}
+.pl2-rail::after{content:"";flex:1;width:1px;margin-top:5px;
+  background:linear-gradient(#c9a45c,#c9a45c88)}
+.pl2-rail i{flex:none;width:6px;height:6px;margin-top:5px;transform:rotate(45deg);
+  border:1px solid #a8843c;background:#fff8ea}
+.pl2-entry:last-of-type .pl2-rail::after{flex:none;height:26px}
+.pl2-entry h4{margin:0;font:700 15px/1.3 "STKaiti","KaiTi",serif;
+  letter-spacing:2px;color:#33240f}
+.pl2-entry h4 .pl2-now-year{display:block;font-size:14.5px}
+.pl2-entry .pl2-sub{margin:1px 0 0;font-size:12px;letter-spacing:1.5px;color:#5d4630}
+.pl2-entry p{margin:4px 0 0;max-width:94%;font-size:11.5px;line-height:1.6;
+  letter-spacing:.5px;color:#4a3820}
+.pl2-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pl2-tag{display:inline-flex;align-items:center;gap:4px;padding:1px 7px 1px 2px;
+  border:1px solid #e0c896;border-radius:99px;background:rgba(255,250,240,.88);
+  font-size:10px;line-height:1.55;letter-spacing:.5px;color:#5d4630;white-space:nowrap}
+.pl2-tag b{padding:0 5px;border-radius:99px;background:#efe0bd;
+  font-weight:600;color:#8a6a35}
+.pl2-extra[hidden]{display:none}
+.pl2-foot{position:relative;z-index:1;margin:10px 0 1px;text-align:center;
+  font:12.5px "STKaiti","KaiTi",serif;letter-spacing:3px;color:#6b5636}
+.pl2-foot::before,.pl2-foot::after{content:"—";margin:0 10px;color:#c9a45c}
+
+/* 故事卡片: whole-card mockup crops as backgrounds, paper veil over the
+   baked labels, real text on top (same treatment as kline2 decades) */
+.pl2-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pl2-cards+.pl2-cards{margin-top:8px}
+.pl2-cards[hidden]{display:none}
+.pl2-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  height:108px;padding:50px 9px 7px;text-align:left;cursor:pointer;color:#3d2c17;
+  border:1px solid #d9bd83;border-radius:10px;font-family:inherit;
+  background-color:#f8efdb;background-size:cover;background-position:center top;
+  box-shadow:0 2px 7px #78521b12}
+.pl2-card::before{content:"";position:absolute;inset:0;border-radius:10px;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent 34%,rgba(250,243,227,.92) 50%,rgba(250,243,227,.98) 62%)}
+.pl2-card>*{position:relative;z-index:1}
+.pl2-card b{font:700 min(15.5px,4vw)/1.3 "STKaiti","KaiTi",serif;letter-spacing:1px;color:#33240f}
+.pl2-card span{display:block;margin-top:2px;font-size:min(10.5px,2.7vw);letter-spacing:0;
+  color:#5d4630;white-space:nowrap}
+.pl2-card i{position:absolute;right:9px;bottom:7px;font-style:normal;
+  color:#a8843c;font-size:13px}
+.pl2-card.on{border-color:#a8843c;
+  box-shadow:inset 0 0 0 2px #fff8ea,inset 0 0 0 3px #c9a45c,0 3px 9px #78521b26}
+.pl2-card:focus-visible{outline:2px solid #a8843c;outline-offset:2px}
+.pl2-detail{margin:9px 2px 0;padding:10px 13px;border:1px solid #e0c896;
+  border-radius:12px;background:rgba(255,250,240,.92);
+  font-size:12px;line-height:1.8;letter-spacing:.5px;color:#5d4630}
+.pl2-detail[hidden]{display:none}
+.pl2-detail b{font-family:"STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f}
+
+/* existing AI banner style (same as kline2) */
+#panel-pastlife .pl2-ai{display:block;width:100%;padding:0;border:0;background:none;
+  margin:12px auto 4px;cursor:pointer}
+#panel-pastlife .pl2-ai img{display:block;width:100%;height:auto;
+  clip-path:inset(4% 0 9% round 10px)}
+.pl2-note{margin:0 2px;font-size:11px;letter-spacing:1px;color:#a08a5f}
+
+/* quote strip: mountain crop left, seal right, real text centre */
+.pl2-quote{position:relative;overflow:hidden;width:100%;margin-top:11px;
+  padding:8px 52px 7px;border:1px solid #e0c896;border-radius:8px;cursor:pointer;
+  background:linear-gradient(180deg,#fdf8ec,#f8efdb);font-family:inherit;color:#33240f}
+.pl2-quote::before{content:"";position:absolute;left:0;top:0;width:42%;height:100%;
+  background:url(../assets/pastlife2/quote-mount.webp) left center/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.9;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,black 52%,transparent);
+  mask-image:linear-gradient(to right,black 52%,transparent)}
+.pl2-quote b{position:relative;display:block;
+  font:700 16px/1.4 "STKaiti","KaiTi",serif;letter-spacing:3px}
+.pl2-quote span{position:relative;display:block;margin-top:2px;font-size:10.5px;
+  letter-spacing:2.5px;color:#8a6a35}
+.pl2-quote img{position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  width:21px;height:32px;object-fit:cover;border-radius:3px;mix-blend-mode:multiply}
+.pl2-quote:focus-visible{outline:2px solid #a8843c;outline-offset:2px}
+
+/* real-data state: 娱乐故事 badge + fill-in entry */
+.pl2-sample.pl2-real{color:#3c5a44;border-color:#9db8a4;background:#eef5ee}
+.pl2-cta{display:block;margin:9px auto 2px;padding:8px 18px;border:1px solid #c9a45c;
+  border-radius:99px;background:linear-gradient(160deg,#eed9ab,#dcbd82);
+  font:13px "STKaiti","KaiTi",serif;letter-spacing:1.5px;color:#4a3517;cursor:pointer}
+.pl2-cta[hidden]{display:none}
+.pl2-cta:focus-visible{outline:2px solid #8a6a35;outline-offset:2px}

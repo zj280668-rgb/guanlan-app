@@ -1,0 +1,233 @@
+/* 命理知识闯关 (问心塔) assembled from approved mockup (闯关 B):
+   hero lettering / tower path / scroll / avatars cropped from the mockup
+   into assets/quiz2/ (baked labels wiped, real text overlaid), layout
+   follows the mockup. Five-tab dock and AI banner keep existing site
+   styles. Levels, questions and ranking are placeholder sample data
+   (labelled 示例数据 / 占位题库 on the page). */
+#panel-quiz{max-width:720px;margin:0 auto;color:#3d2c17}
+body:has(#panel-quiz.active) .scroll-art{display:none}
+body:has(#panel-quiz.active) #mast #brand{display:none}
+body:has(#panel-quiz.active) #mast{justify-content:flex-end}
+.qz2-sample{flex:none;font-size:9.5px;letter-spacing:1px;color:#8e2418;
+  border:1px solid #c98a7a;border-radius:99px;padding:1px 6px;background:#fff6ec}
+
+/* hero: date row, brush title crop, side verse */
+.qz2-hero{position:relative;margin:32px -4px 8px;padding:2px 4px 22px;overflow:hidden}
+.qz2-hero-left{position:absolute;left:-14px;top:34px;width:27%;opacity:.9;
+  mix-blend-mode:multiply;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,black 55%,transparent),linear-gradient(black 78%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,black 55%,transparent),linear-gradient(black 78%,transparent);
+  mask-composite:intersect}
+.qz2-hero-peak{position:absolute;right:-10px;top:-4px;width:34%;opacity:.95;
+  mix-blend-mode:multiply;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to left,black 58%,transparent),linear-gradient(black 80%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to left,black 58%,transparent),linear-gradient(black 80%,transparent);
+  mask-composite:intersect}
+.qz2-cranes{position:absolute;right:27%;top:0;width:25%;mix-blend-mode:multiply;
+  opacity:.9;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse,black 55%,transparent 78%);
+  mask-image:radial-gradient(ellipse,black 55%,transparent 78%)}
+.qz2-daterow{position:relative;z-index:1;display:flex;align-items:center;gap:9px}
+.qz2-back{flex:none;width:26px;height:26px;border:1px solid #d9bd83;border-radius:50%;
+  background:#fffaf0d9;color:#8a6a35;font-size:17px;line-height:1;cursor:pointer}
+.qz2-avatar{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;
+  border:1px solid #d9bd83;mix-blend-mode:multiply}
+.qz2-date b{display:block;font:700 15px/1.25 "STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f}
+.qz2-date b i{font-style:normal;font-size:10px;color:#8a6a35}
+.qz2-date span{display:block;font-size:10.5px;letter-spacing:1px;color:#6b5636;line-height:1.5}
+.qz2-bell{position:relative;z-index:1;margin-left:auto;flex:none;width:34px;height:34px;
+  border:1px solid #e3cf9f;border-radius:50%;background:#fffaf0b8;color:#6b5636;cursor:pointer;padding:7px}
+.qz2-bell svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.qz2-bell::after{content:"";position:absolute;right:6px;top:5px;width:6px;height:6px;
+  border-radius:50%;background:#c98a2e}
+.qz2-title{position:relative;z-index:1;display:block;width:min(252px,72%);height:auto;
+  margin:2px auto 0;mix-blend-mode:multiply}
+.qz2-sub{position:relative;z-index:1;display:flex;align-items:center;gap:10px;
+  justify-content:center;margin:1px 0 0;font:600 15.5px/1.35 "STKaiti","KaiTi",serif;
+  letter-spacing:4px;text-indent:4px;color:#33240f;white-space:nowrap}
+.qz2-sub::before,.qz2-sub::after{content:"";height:1px;width:52px;
+  background:linear-gradient(90deg,transparent,#c9a45c)}
+.qz2-sub::after{background:linear-gradient(90deg,#c9a45c,transparent)}
+.qz2-side{position:absolute;right:2px;bottom:1px;z-index:1;text-align:right;
+  font-size:10.5px;letter-spacing:2px;line-height:1.9;color:#6b5636;
+  border-right:1px solid #d9bd83;padding-right:7px}
+.qz2-side i{display:block;font-style:normal;color:#c9a45c;font-size:8px;line-height:1}
+
+/* tower card: mockup path art as background, level labels overlaid */
+.qz2-tower{position:relative;aspect-ratio:10/7.05;margin:0 0 11px;overflow:hidden;
+  border:1px solid #c9a45c;border-radius:14px;
+  background:url(../assets/quiz2/tower.webp) center/100% 100% no-repeat #f8efdb;
+  box-shadow:inset 0 0 0 3px #fff8ea66,0 3px 10px #78521b14}
+.qz2-tower-head{position:absolute;left:4%;top:3.6%;z-index:2}
+.qz2-tower-head h2{margin:0;font:700 18px/1.2 "STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f;
+  border-left:3px solid #c9a45c;padding-left:7px}
+.qz2-tower-head small{display:block;margin:2px 0 0 10px;font:8px Georgia,serif;letter-spacing:2.6px;color:#a8843c}
+.qz2-tower-head .qz2-sample{margin:5px 0 0 10px;display:inline-block}
+.qz2-progress{position:absolute;right:3.5%;top:3.6%;z-index:2;width:30%;text-align:left}
+.qz2-progress b{display:block;text-align:center;font:600 11px/1 "STKaiti","KaiTi",serif;
+  letter-spacing:1px;color:#6b5636;border:1px solid #d9bd83;border-radius:99px;
+  padding:5px 4px;background:#fffdf6d9;white-space:nowrap}
+.qz2-progress i{display:block;height:5px;margin:7px 2px 5px;border-radius:99px;
+  background:#e8d9b8;overflow:hidden}
+.qz2-progress i u{display:block;height:100%;width:20%;border-radius:99px;
+  background:linear-gradient(90deg,#c9a45c,#a8843c);text-decoration:none;transition:width .4s}
+.qz2-progress span{display:block;text-align:right;font-size:9px;letter-spacing:0;color:#8a6a35;white-space:nowrap}
+.qz2-startpoint{position:absolute;left:19.5%;top:81.5%;z-index:1;font-size:10px;
+  letter-spacing:2px;color:#6b5636}
+.qz2-level{position:absolute;z-index:2;border:0;background:none;padding:0;cursor:pointer;
+  font-family:inherit;text-align:left;color:#3d2c17}
+.qz2-level .qz2-lab{display:block;font:700 13px/1.25 "STKaiti","KaiTi",serif;
+  letter-spacing:1.5px;color:#33240f;text-shadow:0 0 6px #fff8ea,0 0 10px #fff8ea}
+.qz2-level .qz2-state{display:block;margin-top:1px;font-size:9.5px;letter-spacing:1px;color:#8a6a35;
+  text-shadow:0 0 6px #fff8ea}
+.qz2-level .qz2-state em{font-style:normal;color:#a8843c}
+.qz2-level.locked .qz2-lab{color:#5d4630}
+.qz2-level.current .qz2-lab{font-size:15.5px;letter-spacing:2px}
+.qz2-level.current .qz2-state{font-size:9px;letter-spacing:.5px}
+.qz2-current-tag{position:absolute;z-index:2;font-size:9.5px;letter-spacing:2px;color:#8a6a35;
+  background:#fff3d6cc;border:1px solid #e3cf9f;border-radius:99px;padding:1px 8px}
+.qz2-current-card{position:absolute;z-index:1;border:1px solid #e3cf9f;border-radius:12px;
+  background:linear-gradient(100deg,rgba(255,250,240,.25),rgba(255,243,214,.78) 38%,rgba(255,250,240,.55));
+  box-shadow:0 2px 8px #78521b14;pointer-events:none}
+.qz2-start{position:absolute;z-index:3;border:1px solid #c9a45c;border-radius:99px;
+  background:#fffdf6e6;color:#6b5636;font:600 11px "STKaiti","KaiTi",serif;letter-spacing:1px;
+  padding:4px 11px;cursor:pointer;white-space:nowrap}
+.qz2-check{position:absolute;z-index:3;width:17px;height:17px;border-radius:50%;
+  background:#a8843c;color:#fff8ea;font-size:11px;line-height:17px;text-align:center;
+  box-shadow:0 1px 4px #78521b40;pointer-events:none}
+.qz2-level:focus-visible,.qz2-start:focus-visible,.qz2-back:focus-visible,
+.qz2-bell:focus-visible{outline:2px solid #a8843c;outline-offset:2px}
+
+/* daily challenge */
+.qz2-daily{position:relative;overflow:hidden;margin:0 0 12px;padding:11px 12px 10px 27.5%;
+  border:1px solid #d9bd83;border-radius:14px;color:#3d2c17;
+  background:linear-gradient(172deg,#fffaf0,#f8efdb 60%,#f5ead2);
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #e3cf9f,0 3px 10px #78521b12}
+.qz2-scroll{position:absolute;left:6px;top:8px;width:25%;mix-blend-mode:multiply;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse,black 62%,transparent 84%);
+  mask-image:radial-gradient(ellipse,black 62%,transparent 84%)}
+.qz2-pine{position:absolute;right:-6px;bottom:0;width:15%;opacity:.75;mix-blend-mode:multiply;
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(to left,black 55%,transparent);
+  mask-image:linear-gradient(to left,black 55%,transparent)}
+.qz2-daily h3{position:relative;z-index:1;margin:0;display:flex;align-items:center;gap:7px;
+  font:700 17px/1.25 "STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f}
+.qz2-limit{font:600 9.5px/1 "STKaiti","KaiTi",serif;letter-spacing:1px;color:#fff3df;
+  background:#b5341f;border-radius:4px;padding:2.5px 5px}
+.qz2-daily-sub{position:relative;z-index:1;margin:3px 0 0;font-size:10.5px;letter-spacing:1.5px;color:#8a6a35}
+.qz2-daily-q{position:relative;z-index:1;margin:5px 0 0;font:600 14.5px/1.45 "STKaiti","KaiTi",serif;
+  letter-spacing:1px;color:#33240f}
+.qz2-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}
+.qz2-chip{border:1px solid #e3cf9f;border-radius:99px;background:#fffdf6cc;color:#6b5636;
+  font:10px "STKaiti","KaiTi",serif;letter-spacing:0;padding:3px 6px;cursor:pointer}
+.qz2-chip[aria-pressed="true"]{background:#a8843c;border-color:#a8843c;color:#fff8ea}
+.qz2-daily-foot{position:relative;z-index:1;display:flex;align-items:center;gap:10px;
+  margin:10px 0 0 -37%;font-size:11px;letter-spacing:.5px;color:#6b5636;white-space:nowrap}
+.qz2-daily-foot b{font:600 11.5px Georgia,serif;color:#5d4630}
+.qz2-gift{border:1px solid #e3cf9f;border-radius:99px;padding:2px 9px;background:#fffdf6b8}
+.qz2-challenge{margin-left:auto;border:1px solid #b8934a;border-radius:99px;cursor:pointer;
+  background:linear-gradient(180deg,#f0d9a4,#e3c07c 55%,#d9b26a);color:#4a3410;
+  font:700 14px "STKaiti","KaiTi",serif;letter-spacing:2px;padding:8px 18px;
+  box-shadow:inset 0 0 0 2px #fff3d6,0 3px 8px #78521b26}
+
+/* ranking */
+.qz2-rank-head{display:flex;align-items:flex-end;margin:0 2px 8px}
+.qz2-rank-head h3{margin:0;font:700 19px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f;
+  border-left:3px solid #c9a45c;padding-left:8px}
+.qz2-rank-head small{display:block;margin:2px 0 0 11px;font:8px Georgia,serif;letter-spacing:2.6px;color:#a8843c}
+.qz2-rank-head .qz2-sample{margin:0 0 3px 8px}
+.qz2-rank-head button{margin-left:auto;border:0;background:none;color:#6b5636;
+  font:12.5px "STKaiti","KaiTi",serif;letter-spacing:1px;cursor:pointer;padding:4px 0}
+.qz2-rank{margin:0 0 12px;padding:10px 12px 6px;border:1px solid #d9bd83;border-radius:14px;
+  background:linear-gradient(172deg,#fffaf0,#f8efdb);
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #e3cf9f,0 3px 10px #78521b12}
+.qz2-top3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:2px}
+.qz2-top3>div{display:flex;align-items:center;gap:3px;min-width:0}
+.qz2-medal{flex:none;width:18px;height:18px;font-size:10px;border-radius:50%;display:grid;place-items:center;
+  font:700 12px Georgia,serif;color:#fff8ea;background:radial-gradient(circle at 35% 30%,#d8d8dc,#9a9aa2)}
+.qz2-medal.bronze{background:radial-gradient(circle at 35% 30%,#e0aa7e,#b06a3c)}
+.qz2-top3 img{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;
+  border:1px solid #d9bd83;mix-blend-mode:multiply}
+.qz2-top3 .qz2-first img{width:38px;height:46px;border:0;border-radius:0}
+.qz2-top3 b{display:block;font:700 12px/1.3 "STKaiti","KaiTi",serif;letter-spacing:1px;color:#33240f;white-space:nowrap}
+.qz2-top3 span{display:block;font:8.5px Georgia,serif;letter-spacing:0;color:#8a6a35;white-space:nowrap}
+.qz2-top3 .qz2-first b{font-size:13.5px}
+.qz2-rank-rows{margin-top:7px;border-top:1px solid #e3cf9f}
+.qz2-rank-row{display:flex;align-items:center;gap:9px;padding:6px 2px;font-size:12.5px;color:#5d4630}
+.qz2-rank-row+.qz2-rank-row{border-top:1px dashed #e3cf9f}
+.qz2-rank-row i{font:600 13px Georgia,serif;font-style:normal;width:14px;text-align:center}
+.qz2-rank-row img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid #e3cf9f;mix-blend-mode:multiply}
+.qz2-rank-row b{font:600 13px "STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f}
+.qz2-rank-row .qz2-dots{flex:1;border-bottom:1px dotted #d9bd83;margin:0 4px}
+.qz2-rank-row span{font:11.5px Georgia,serif;color:#6b5636;white-space:nowrap}
+.qz2-my-rank{margin-left:auto;border:0;background:none;color:#8a6a35;cursor:pointer;
+  font:11.5px "STKaiti","KaiTi",serif;letter-spacing:1px;padding:0;white-space:nowrap}
+
+/* existing AI banner + verse footer */
+#panel-quiz .qz2-ai{display:block;width:100%;padding:0;border:0;background:none;
+  margin:2px auto 10px;cursor:pointer}
+#panel-quiz .qz2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.qz2-verse{position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:46px;margin:0 0 6px;overflow:hidden}
+.qz2-verse-mount{position:absolute;left:-16px;bottom:0;width:34%;mix-blend-mode:multiply;opacity:.9;
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,black 60%,transparent);
+  mask-image:linear-gradient(to right,black 60%,transparent)}
+.qz2-verse p{position:relative;z-index:1;margin:0;text-align:center;
+  font:600 15px/1.5 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.qz2-verse p small{display:block;font-size:10px;letter-spacing:3px;color:#8a6a35}
+.qz2-seal{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:20px;height:auto;
+  border-radius:3px;mix-blend-mode:multiply}
+.qz2-note{margin:0 2px;font-size:11px;letter-spacing:1px;color:#a08a5f}
+
+/* answer sheet (placeholder quiz) + toast */
+.qz2-sheet{position:fixed;inset:0;z-index:200;display:grid;place-items:end center;
+  background:rgba(61,44,23,.38)}
+.qz2-sheet[hidden]{display:none}
+.qz2-sheet-card{width:min(430px,100%);max-height:86dvh;overflow:auto;margin:0 10px 12px;
+  padding:16px 18px 18px;border:1px solid #c9a45c;border-radius:16px;color:#3d2c17;
+  background:linear-gradient(172deg,#fffaf0,#f8efdb);
+  box-shadow:inset 0 0 0 3px #fff8ea,0 10px 30px #3d2c1740}
+.qz2-sheet-head{display:flex;align-items:center;gap:8px}
+.qz2-sheet-head h3{margin:0;font:700 18px "STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f}
+.qz2-sheet-close{margin-left:auto;width:28px;height:28px;border:1px solid #d9bd83;border-radius:50%;
+  background:#fffdf6;color:#8a6a35;font-size:15px;cursor:pointer}
+.qz2-sheet-prog{height:5px;margin:12px 0 4px;border-radius:99px;background:#e8d9b8;overflow:hidden}
+.qz2-sheet-prog i{display:block;height:100%;background:linear-gradient(90deg,#c9a45c,#a8843c);
+  transition:width .3s}
+.qz2-sheet-meta{font-size:11px;letter-spacing:1px;color:#8a6a35}
+.qz2-sheet-q{margin:12px 0;font:600 16.5px/1.6 "STKaiti","KaiTi",serif;letter-spacing:1px;color:#33240f}
+.qz2-opts{display:grid;gap:8px}
+.qz2-opt{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid #d9bd83;
+  border-radius:11px;background:#fffdf6cc;padding:10px 13px;cursor:pointer;
+  font:14px "STKaiti","KaiTi",serif;letter-spacing:1px;color:#3d2c17}
+.qz2-opt i{flex:none;width:22px;height:22px;border:1px solid #c9a45c;border-radius:50%;
+  display:grid;place-items:center;font:600 11px Georgia,serif;font-style:normal;color:#8a6a35}
+.qz2-opt[aria-pressed="true"]{border-color:#a8843c;background:#fff3d6}
+.qz2-opt.right{border-color:#5f7a6a;background:#eef3ea}
+.qz2-opt.wrong{border-color:#b5341f;background:#fbeeea}
+.qz2-feedback{margin:12px 0 0;padding:10px 13px;border:1px dashed #d9bd83;border-radius:11px;
+  font-size:12.5px;line-height:1.75;color:#5d4630;background:#fffaf0b8}
+.qz2-feedback[hidden]{display:none}
+.qz2-sheet-foot{display:flex;gap:10px;margin-top:14px}
+.qz2-sheet-foot button{flex:1;border-radius:99px;padding:10px;cursor:pointer;
+  font:700 14px "STKaiti","KaiTi",serif;letter-spacing:2px}
+.qz2-next{border:1px solid #b8934a;background:linear-gradient(180deg,#f0d9a4,#e3c07c 55%,#d9b26a);
+  color:#4a3410;box-shadow:inset 0 0 0 2px #fff3d6}
+.qz2-next:disabled{opacity:.45;cursor:default}
+.qz2-toast{position:fixed;left:50%;bottom:84px;z-index:210;transform:translateX(-50%);
+  max-width:86vw;padding:9px 16px;border:1px solid #c9a45c;border-radius:99px;
+  background:#fffaf0f2;color:#5d4630;font-size:12.5px;letter-spacing:1px;text-align:center;
+  box-shadow:0 6px 18px #3d2c1730}
+.qz2-toast[hidden]{display:none}
+@media (max-width:360px){
+  .qz2-level .qz2-lab{font-size:12px}
+  .qz2-level.current .qz2-lab{font-size:14px}
+  .qz2-daily{padding-left:29%}
+  .qz2-daily-foot{margin-left:-40%;gap:8px}
+  .qz2-challenge{padding:7px 12px;font-size:13px}
+  .qz2-top3 b{font-size:11.5px}
+  .qz2-top3 span{white-space:normal}
+}

@@ -1,0 +1,155 @@
+/* Birth-hour comparison assembled from approved mockup （时辰 A): decoration
+   cropped from the mockup in assets/hour2/, layout follows the mockup.
+   Five-tab dock and AI banner keep existing site styles. All comparison
+   values are placeholder sample data (labelled 示例数据). */
+#panel-hour{max-width:720px;margin:0 auto;color:#3d2c17}
+body:has(#panel-hour.active) .scroll-art{display:none}
+body:has(#panel-hour.active) #mast #brand{display:none}
+body:has(#panel-hour.active) #mast{justify-content:flex-end}
+
+/* hero: landscape + branch clock cropped from the mockup, faded at left */
+.hr2-hero{position:relative;margin:2px -6px 12px;padding:2px 6px 10px;min-height:196px;overflow:hidden}
+.hr2-hero-art{position:absolute;right:-18px;top:-6px;width:69%;height:112%;object-fit:cover;
+  object-position:right top;mix-blend-mode:multiply;opacity:.96;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 34%),linear-gradient(black 82%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,black 34%),linear-gradient(black 82%,transparent);
+  mask-composite:intersect}
+.hr2-brandrow{position:relative;z-index:1;display:flex;align-items:center;gap:8px}
+.hr2-back{flex:none;width:26px;height:26px;border:1px solid #d9bd83;border-radius:50%;
+  background:#fffaf0d9;color:#8a6a35;font-size:17px;line-height:1;cursor:pointer}
+.hr2-logo{width:38px;height:37px;object-fit:cover;border-radius:50%;mix-blend-mode:multiply}
+.hr2-brand b{display:block;font:700 19px/1.15 var(--brush);letter-spacing:3px;color:#33240f}
+.hr2-brand small{font-size:10px;letter-spacing:2px;color:#6b5636}
+.hr2-brand small i{font-style:normal;background:#b5341f;color:#fff3df;border-radius:2px;
+  padding:0 2px;font-size:9px}
+.hr2-title{position:relative;z-index:1;display:flex;align-items:flex-start;gap:7px;
+  margin:14px 0 0;font:400 41px/1.12 var(--brush);letter-spacing:2px;color:#241a0e;
+  text-shadow:0 0 12px #f8efdb,0 0 22px #f8efdb}
+.hr2-title img{width:21px;height:37px;object-fit:cover;border-radius:3px;margin-top:5px;
+  mix-blend-mode:multiply}
+.hr2-sub{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:7px 0 0;
+  font:600 16.5px/1.3 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f}
+.hr2-sample{flex:none;font:400 9.5px/1.5 "STKaiti","KaiTi",serif;letter-spacing:1px;color:#8e2418;
+  border:1px solid #c98a7a;border-radius:99px;padding:1px 6px;background:#fff6ec}
+.hr2-desc{position:relative;z-index:1;margin:9px 0 0;font-size:11.5px;line-height:1.75;
+  letter-spacing:1px;color:#5d4630}
+.hr2-verse{position:absolute;right:2px;bottom:16px;z-index:1;width:21px;height:53px;
+  object-fit:cover;mix-blend-mode:multiply;opacity:.9}
+
+/* section heads */
+.hr2-secthead{display:flex;align-items:center;gap:7px}
+.hr2-secthead>img{width:21px;height:25px;object-fit:cover;mix-blend-mode:multiply;flex:none}
+.hr2-secthead h3{margin:0;font:700 17.5px/1.25 "STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f}
+.hr2-secthead h3 i{display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:#b5341f;margin-left:5px;vertical-align:2px}
+.hr2-pickpill{margin-left:auto;flex:none;border:1px solid #d9bd83;border-radius:99px;
+  padding:5px 11px;background:#fffdf6e6;color:#6b5636;
+  font:11.5px "STKaiti","KaiTi",serif;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+
+/* twelve-branch wheel card */
+.hr2-wheelcard{position:relative;margin:0 -2px 14px;padding:12px 12px 8px;
+  border:1px solid #c9a45c;border-radius:14px;
+  background:linear-gradient(172deg,rgba(255,250,240,.94),rgba(248,239,219,.92) 60%,rgba(248,239,219,.96));
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14}
+.hr2-wheelwrap{position:relative;width:min(86%,372px);margin:6px auto 0;touch-action:pan-y}
+.hr2-cloud{position:absolute;top:34%;width:31%;height:auto;mix-blend-mode:multiply;
+  opacity:.75;pointer-events:none;z-index:0}
+.hr2-cloud-l{left:-7%}
+.hr2-cloud-r{right:-7%;top:26%}
+.hr2-wheel{position:relative;z-index:1;display:block;width:100%;height:auto}
+.hr2-ring{fill:none;stroke:#c9a45c;stroke-width:1.2}
+.hr2-sector{cursor:pointer;outline:none}
+.hr2-sector path{fill:rgba(255,250,240,.55);stroke:#c9a45c;stroke-width:1;
+  transition:fill .18s}
+.hr2-sector:hover path,.hr2-sector:focus-visible path{fill:rgba(217,189,131,.4)}
+.hr2-sector.is-a path{fill:#2e2418}
+.hr2-sector.is-b path{fill:#b5341f}
+.hr2-sector text{text-anchor:middle;pointer-events:none;fill:#33240f}
+.hr2-branch{font:400 27px var(--brush)}
+.hr2-time{font:8.5px Georgia,serif;letter-spacing:.2px;fill:#6b5636}
+.hr2-sector.is-a text,.hr2-sector.is-b text{fill:#f7ead2}
+.hr2-sector.is-a .hr2-time,.hr2-sector.is-b .hr2-time{fill:#e8d5ae}
+.hr2-center{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:52%;text-align:center;pointer-events:none}
+.hr2-center img{display:block;width:62%;height:auto;margin:0 auto -4px;
+  mix-blend-mode:multiply;opacity:.92;
+  -webkit-mask-image:linear-gradient(black 78%,transparent);
+  mask-image:linear-gradient(black 78%,transparent)}
+.hr2-center small{display:block;font-size:11px;letter-spacing:3px;color:#6b5636}
+.hr2-center p{margin:3px 0 4px;display:flex;align-items:center;justify-content:center;gap:9px}
+.hr2-center b{font:400 27px/1.1 var(--brush);letter-spacing:1px;color:#241a0e;white-space:nowrap}
+.hr2-dui{display:grid;place-items:center;width:23px;height:23px;border:1px solid #c98a7a;
+  border-radius:50%;color:#b5341f;font:700 12px "STKaiti","KaiTi",serif;background:#fff6ec}
+.hr2-center>span{font-size:10px;letter-spacing:1.5px;color:#8a6a35;white-space:nowrap}
+.hr2-tag{position:absolute;z-index:3;border:0;cursor:pointer;color:#f7ead2;
+  font:600 11.5px "STKaiti","KaiTi",serif;letter-spacing:1.5px;padding:4px 13px 4px 10px;
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%,6px 50%)}
+.hr2-tag-a{left:-27px;top:13%;background:#2e2418}
+.hr2-tag-b{right:-27px;top:60%;background:#b5341f;
+  clip-path:polygon(9px 0,100% 0,calc(100% - 6px) 50%,100% 100%,9px 100%,0 50%);
+  padding:4px 10px 4px 13px}
+.hr2-tag.on{box-shadow:0 0 0 2px #fff8ea,0 0 0 3.5px #a8843c}
+
+/* two-chart comparison */
+.hr2-comparehead{margin:0 0 10px}
+.hr2-compare-sub{font-size:11px;letter-spacing:1.5px;color:#8a6a35;white-space:nowrap}
+.hr2-full{margin-left:auto;flex:none;border:0;background:none;color:#6b5636;
+  font:12.5px "STKaiti","KaiTi",serif;letter-spacing:1px;cursor:pointer;padding:4px 0;white-space:nowrap}
+.hr2-compare{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:0 -2px 12px}
+.hr2-bi{position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%);
+  display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  border:1px solid #c9a45c;background:#fffaf0;color:#8a6a35;
+  font:700 15px "STKaiti","KaiTi",serif;
+  box-shadow:inset 0 0 0 2.5px #fff8ea,inset 0 0 0 3.5px #d9bd83,0 2px 6px #78521b26}
+.hr2-card{overflow:hidden;border:1px solid #d9bd83;border-radius:10px;
+  background:linear-gradient(175deg,#fffaf0,#f8efdb);box-shadow:0 2px 7px #78521b12;min-width:0}
+.hr2-card header{position:relative;display:flex;align-items:center;min-height:57px;
+  padding:8px 11px;color:#f7ead2;overflow:hidden}
+.hr2-card-a header{background:linear-gradient(100deg,#241a0e 30%,#4a3820),
+  url(../assets/hour2/head-a.webp) right center/cover}
+.hr2-card-b header{background:linear-gradient(100deg,#8e2418 25%,#c0391f),
+  url(../assets/hour2/head-b.webp) right center/cover}
+.hr2-card header h3{margin:0;font:400 25px/1.1 var(--brush);letter-spacing:3px}
+.hr2-card header p{margin:3px 0 0;display:flex;align-items:center;gap:6px;
+  font-size:11px;letter-spacing:1.5px;white-space:nowrap}
+.hr2-card-clock{font:10px Georgia,serif;letter-spacing:.4px;border:1px solid #f7ead280;
+  border-radius:99px;padding:1px 7px}
+.hr2-water{position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font:400 52px/1 var(--brush);color:rgba(247,234,210,.34);pointer-events:none}
+.hr2-card dl{margin:0;padding:4px 9px 2px}
+.hr2-card dl>div{display:flex;gap:7px;align-items:flex-start;padding:7px 0;
+  border-bottom:1px solid #e8d9b8}
+.hr2-card dt{flex:none;width:64px;display:flex;align-items:center;gap:4px;
+  font-size:11px;letter-spacing:1px;color:#6b5636;padding-top:2px;white-space:nowrap}
+.hr2-card dt i{font-style:normal;display:grid;place-items:center;width:15px;height:15px;
+  border:1px solid #d9bd83;border-radius:50%;font-size:8.5px;color:#a8843c;flex:none}
+.hr2-card dd{margin:0;flex:1;min-width:0;font:600 12.5px/1.5 "STKaiti","KaiTi",serif;
+  letter-spacing:.5px;color:#33240f}
+.hr2-stem{font:400 19px/1.2 var(--brush);letter-spacing:2px}
+.hr2-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b5341f;
+  margin-left:7px;vertical-align:3px}
+.hr2-elbar{display:flex;height:7px;border-radius:99px;overflow:hidden;
+  border:1px solid #d9bd83;margin:4px 0 3px}
+.hr2-elbar i{display:block;height:100%}
+.hr2-card dd small{display:block;font:400 10px/1.4 "STKaiti","KaiTi",serif;
+  letter-spacing:1px;color:#8a6a35}
+.hr2-card-foot{margin:0;padding:7px 11px 9px;text-align:center;font-size:10.5px;
+  letter-spacing:1px;color:#8a6a35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:430px){
+  .hr2-title{font-size:34px;letter-spacing:1px}
+  .hr2-secthead h3{font-size:16px}
+  .hr2-compare-sub{font-size:10px;letter-spacing:.5px}
+  .hr2-full{font-size:11.5px}
+  .hr2-card dt{width:62px;font-size:10.5px;letter-spacing:.5px}
+  .hr2-card dd{font-size:11px;letter-spacing:0}
+}
+.hr2-back:focus-visible,.hr2-pickpill:focus-visible,.hr2-tag:focus-visible,
+.hr2-full:focus-visible{outline:2px solid #b5341f;outline-offset:2px}
+
+/* existing AI banner style (same as kline2/manual2) */
+#panel-hour .hr2-ai{display:block;width:100%;padding:0;border:0;background:none;
+  margin:2px auto 4px;cursor:pointer}
+#panel-hour .hr2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.hr2-note{margin:0 2px;font-size:11px;letter-spacing:1px;color:#a08a5f}
+.hr2-base{margin:0 2px 8px;font-size:11.5px;letter-spacing:1px;color:#6b5636;line-height:1.6}

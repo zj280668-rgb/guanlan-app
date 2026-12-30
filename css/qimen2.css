@@ -1,0 +1,193 @@
+/* Qi Men assembled from approved mockup (qimen C · 观澜亭九宫): cropped
+   decoration in assets/qimen2/ as whole-card backgrounds, cards/buttons
+   restyled to the mockup, data dynamic. Bottom nav and AI banner keep the
+   existing site styles. */
+#panel-qimen .pageBrush,#panel-qimen>.btn,#panel-qimen>.card:not(#qm-result){display:none}
+#panel-qimen #qm-result{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none}
+#qimenHead{display:flex;align-items:center;gap:10px;margin:52px 2px 12px;color:#3d2c17}
+.qm2-head-title h2{margin:0;font:700 27px/1.15 "STKaiti","KaiTi",serif;letter-spacing:5px;color:#33240f}
+.qm2-head-title small{display:block;font:8.5px Georgia,serif;letter-spacing:3px;color:#8a6a35;margin-top:2px}
+.qm2-seal{width:30px;height:48px;object-fit:cover;border-radius:5px;mix-blend-mode:multiply;flex:none}
+.qm2-head-rule{width:1px;align-self:stretch;background:#c9a45c88;margin:4px 2px}
+.qm2-slogan{margin:0;background:#f8f1dec9;border-radius:99px;padding:4px 11px;font:600 13px "STKaiti","KaiTi",serif;letter-spacing:2px;color:#6b5636;white-space:nowrap}
+@media (max-width:430px){.qm2-slogan{font-size:11.5px;letter-spacing:1px}.qm2-head-title h2{font-size:24px}}
+
+/* hero: pavilion + plum crops are the whole-card background */
+.qm2-hero{position:relative;overflow:hidden;border:1px solid #c9a45c;border-radius:14px;
+  min-height:206px;margin:0 0 12px;color:#fff8ea;display:flex;flex-direction:column;
+  background:
+    linear-gradient(180deg,transparent 38%,#22302bcc 78%,#1d2a24e6),
+    url(../assets/qimen2/hero-pavilion.webp) right 32%/cover no-repeat,
+    #dfe4da;
+  box-shadow:inset 0 0 0 3px #fff8ea55,0 3px 10px #78521b1f}
+.qm2-hero::before{content:"";position:absolute;left:0;top:0;width:72%;aspect-ratio:550/210;
+  background:url(../assets/qimen2/hero-plum.webp) left top/cover no-repeat;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,black 62%,transparent),linear-gradient(black 55%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,black 62%,transparent),linear-gradient(black 55%,transparent);
+  mask-composite:intersect}
+.qm2-hero-body{position:relative;z-index:1;margin-top:auto;padding:42px 16px 9px}
+.qm2-hero-pill{display:inline-block;font-size:10.5px;letter-spacing:2px;color:#fff3df;
+  border:1px solid #fff3df88;border-radius:99px;padding:3px 11px;background:#22302b55}
+.qm2-hero-body h3{margin:7px 0 2px;font:700 27px/1.2 "STKaiti","KaiTi",serif;letter-spacing:4px;
+  color:#fff8ea;text-shadow:0 1px 8px #16211bcc}
+.qm2-hero-en{margin:0;font:8.5px Georgia,serif;letter-spacing:2.6px;color:#f3e5c8}
+.qm2-hero-vertical{position:absolute;right:12px;top:74px;z-index:1;margin:0;writing-mode:vertical-rl;
+  font:600 12px "STKaiti","KaiTi",serif;letter-spacing:3px;color:#fff8ea;text-shadow:0 1px 6px #16211bcc}
+.qm2-hero-strip{position:relative;z-index:1;display:grid;grid-template-columns:64px 1.22fr 1.08fr .98fr;
+  gap:0;border-top:1px solid #fff3df44;background:#1d2a24b8;backdrop-filter:blur(3px)}
+.qm2-hero-strip>*{min-width:0}.qm2-hero-strip>div,.qm2-strip-yiji{padding:8px 6px 9px;min-width:0;text-align:left}
+.qm2-hero-strip>div+div,.qm2-strip-yiji{border-left:1px solid #fff3df33}
+.qm2-hero-strip b{display:block;font:700 12px/1.35 Georgia,"STKaiti",serif;color:#fff8ea;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qm2-strip-date b{font-size:17px}
+.qm2-hero-strip small{display:block;font-size:9px;letter-spacing:0;color:#e8dcc0;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qm2-strip-yiji{position:relative;background:none;border:0;border-left:1px solid #fff3df33;cursor:pointer;font:inherit}
+.qm2-strip-yiji i{position:absolute;right:7px;top:8px;width:17px;height:17px;border-radius:50%;
+  background:#f3e5c8;color:#43301c;font-style:normal;font-size:11px;display:grid;place-items:center}
+
+/* shared card + section head */
+.qm2-card{position:relative;overflow:hidden;margin:0 0 14px;padding:14px 15px 16px;
+  background:linear-gradient(165deg,#fffaf0,#f8efdb);border:1px solid #c9a45c;border-radius:12px;
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14;color:#3d2c17}
+.qm2-card-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.qm2-card-head h3{margin:0;font:700 20px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#3d2c17}
+.qm2-card-head small{display:block;font:8.5px Georgia,serif;letter-spacing:2.4px;color:#a8843c;margin-top:2px}
+.qm2-seal-ico{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:5px;
+  background:#a53c2c;color:#fff3df;font:700 16px "STKaiti","KaiTi",serif;box-shadow:inset 0 0 0 1.5px #fff3df88}
+.qm2-flower{width:30px;height:28px;object-fit:cover;mix-blend-mode:multiply;flex:none}
+.qm2-head-link{margin-left:auto;background:none;border:0;color:#6b5636;cursor:pointer;padding:6px 0;
+  font:600 12.5px "STKaiti","KaiTi",serif;letter-spacing:1px;white-space:nowrap}
+.qm2-method{margin-left:auto;font-size:11px;letter-spacing:1px;color:#8a6a35;text-align:right}
+
+/* cast form */
+.qm2-cast{padding:12px 15px 13px}.qm2-cast .qm2-card-head{margin-bottom:6px}.qm2-cast #qm-form{max-width:none;margin:0;gap:7px}
+.qm2-cast label{font-size:12.5px;letter-spacing:1.5px;color:#8a6a35}
+.qm2-cast textarea{min-height:36px;background:#fffdf6;border:1px solid #d9bd83;border-radius:9px;
+  padding:9px 11px;color:#3d2c17;font-size:15px;box-sizing:border-box;width:100%}
+.qm2-cast input,.qm2-cast select{background:#fffdf6;border:1px solid #d9bd83;border-radius:9px;
+  padding:8px 9px;color:#3d2c17;box-sizing:border-box}
+.qm2-cast #qm-now{background:#fffdf6;border:1px solid #d9bd83;border-radius:99px;color:#8e2418;
+  padding:4px 14px;cursor:pointer;font:600 13px "STKaiti","KaiTi",serif;letter-spacing:2px}
+.qm2-cast #qm-submit{background:linear-gradient(180deg,#5a4028,#43301c)!important;color:#fff3df!important;border:1px solid #6b4a1e;
+  border-radius:99px;padding:11px 14px;cursor:pointer;font:700 17px "STKaiti","KaiTi",serif;
+  letter-spacing:6px;box-shadow:0 5px 14px #43301c33}
+.qm2-cast .empty46{margin:10px 2px 0;color:#a08a5f;font-size:12px;letter-spacing:1px}
+
+/* nine-palace grid */
+.qm2-grid-card #qm-summary{font:700 17px/1.4 "STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f;margin:0}
+.qm2-grid-card .action27{background:#fffdf6;border:1px solid #d9bd83;border-radius:99px;color:#8e2418;
+  padding:6px 13px;cursor:pointer;font-size:13px}
+#panel-qimen .qm2-reading-card #qm-stamp{margin:4px 0 0;color:#8a6a35;font-size:12px;letter-spacing:1px}
+#panel-qimen .qm2-reading-card #qm-leaders{border-block:1px solid #e3cf9f;padding:7px 0;margin-top:7px;
+  font-size:14px;font-weight:600;color:#4a3820}
+#panel-qimen .qm2-reading-card #qm-info summary{color:#8a6a35;font-size:12.5px;letter-spacing:1px;padding:6px 0}
+#panel-qimen .qm2-grid-card .qm-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;border:0;outline:0;background:none;max-width:none;margin:6px 0 8px}
+#panel-qimen .qm2-grid-card .qm-cell{position:relative;display:grid;align-content:start;gap:3px;
+  min-width:0;padding:8px 9px 7px;text-align:left;cursor:pointer;
+  background:linear-gradient(170deg,#fffdf6,#faf1de);border:1px solid #e3cf9f;border-radius:10px;
+  color:#3d2c17;font:inherit;box-shadow:0 2px 6px #78521b0d}
+#panel-qimen .qm2-grid-card .qm-cell[aria-pressed="true"]{
+  background:linear-gradient(165deg,#fbe9d7,#f6ddc4);border-color:#c96f52;
+  box-shadow:inset 0 0 0 1px #c96f5288}
+#panel-qimen .qm2-grid-card .qm-cell[data-direction]{box-shadow:inset 0 0 0 1.5px #a53c2c}
+#panel-qimen .qm2-grid-card .qm-row{display:flex;justify-content:space-between;align-items:baseline;gap:2px 4px}
+#panel-qimen .qm2-grid-card .qm-meta b{font:700 23px/1.15 "STKaiti","KaiTi",serif;color:#33240f}
+#panel-qimen .qm2-grid-card .qm-dir{font:700 15px "STKaiti","KaiTi",serif;letter-spacing:1px;color:#3d2c17}
+#panel-qimen .qm2-grid-card .qm-mark{font-size:11px;font-weight:700;color:#a53c2c;letter-spacing:1px}
+#panel-qimen .qm2-grid-card .qm-cell .qm-row:nth-of-type(3),
+#panel-qimen .qm2-grid-card .qm-stems{font-size:12px;color:#8a6a35;letter-spacing:.5px}
+#panel-qimen .qm2-grid-card .qm-door{font:700 15px "STKaiti","KaiTi",serif;color:#4a3820}
+#panel-qimen .qm2-grid-card .qm-roles{font-size:11px;color:#a53c2c;letter-spacing:1px}
+.qm2-verdict{position:relative;display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid #eeddbe;padding-top:5px;margin:2px 0 3px}
+.qm2-verdict-main{display:flex;align-items:center;gap:5px;color:#8a6a35}
+.qm2-el-ico{width:16px;height:16px;flex:none}
+.qm2-verdict-word{font:700 15px "STKaiti","KaiTi",serif;letter-spacing:2px;color:#a53c2c}
+.qm2-verdict.tone-平 .qm2-verdict-word{color:#6b5636}
+.qm2-verdict.tone-凶 .qm2-verdict-word{color:#7a4a3a}
+.qm2-verdict-sub{flex-basis:100%;display:block;font-size:11px;letter-spacing:1px;color:#8a6a35;margin-top:1px}
+.qm2-cell-en{margin-left:auto;font:6.5px Georgia,serif;letter-spacing:.8px;color:#b39b6b}
+#panel-qimen .qm2-grid-card .qm-cell.qm-center{text-align:center;align-content:start;
+  background:linear-gradient(165deg,#fbe9d7,#f6ddc4);border-color:#c96f52}
+#panel-qimen .qm2-grid-card .qm-center b{font:700 24px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px;color:#33240f;background:none}
+#panel-qimen .qm2-grid-card .qm-center>span:not(.qm2-verdict){font-size:11.5px;color:#8a6a35;background:none;padding:0}
+.qm2-center-verdict{border-top:0;padding-top:2px;text-align:center}
+.qm2-center-en{display:block;font:8.5px Georgia,serif;letter-spacing:3px;color:#8a6a35}
+.qm2-compass{position:absolute;left:2px;bottom:0;width:32px;height:32px;object-fit:cover;
+  mix-blend-mode:multiply;border-radius:50%;
+  -webkit-mask-image:radial-gradient(circle,black 60%,transparent 72%);
+  mask-image:radial-gradient(circle,black 60%,transparent 72%)}
+.qm2-center-verdict .qm2-verdict-sub{margin-top:16px;padding-left:27px;text-align:left;font-size:10.5px;letter-spacing:0;white-space:nowrap}
+.qm2-wang{position:absolute;right:-14px;top:-88px;width:25px;height:25px;border-radius:50%;
+  background:#b23a2a;color:#fff3df;display:grid;place-items:center;
+  font:700 14px "STKaiti","KaiTi",serif;box-shadow:inset 0 0 0 1.5px #fff3df77}
+#panel-qimen .qm2-grid-card #qm-marks{font-size:12.5px;color:#8a6a35;letter-spacing:1px;margin:2px 0}
+#panel-qimen .qm2-grid-card .qm-note{font-size:11.5px;color:#a08a5f;letter-spacing:1px;margin:2px 0 0}
+#panel-qimen .qm2-reading-card #qm-detail{margin-top:10px;padding:11px 12px;background:#fffdf6;
+  border:1px solid #e3cf9f;border-left:3px solid #a53c2c;border-radius:10px;
+  font-size:13.5px;line-height:1.8;color:#4a3820;white-space:pre-line}
+#panel-qimen .qm2-reading-card #qm-detail:empty{display:none}
+
+/* fortune directions */
+.qm2-fortune{margin:0 0 14px;color:#3d2c17}
+.qm2-fortune-head{display:flex;align-items:center;gap:9px;margin:0 2px 10px}
+.qm2-fortune-head h3{margin:0;font:700 20px/1.2 "STKaiti","KaiTi",serif;letter-spacing:3px}
+.qm2-fortune-head small{display:block;font:8.5px Georgia,serif;letter-spacing:2.4px;color:#a8843c;margin-top:2px}
+.qm2-fortune-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qm2-fortune-card{display:grid;justify-items:center;gap:2px;min-width:0;padding:12px 4px 10px;cursor:pointer;
+  border:1px solid #e3cf9f;border-radius:11px;color:#3d2c17;font:inherit;
+  box-shadow:0 2px 6px #78521b0d}
+.qm2-fortune-card.tone-xi{background:linear-gradient(170deg,#fdf0ee,#f9e3dd)}
+.qm2-fortune-card.tone-cai{background:linear-gradient(170deg,#f2f4e6,#e9edd8)}
+.qm2-fortune-card.tone-wen{background:linear-gradient(170deg,#eef2f4,#e2eaf0)}
+.qm2-fortune-card.tone-tao{background:linear-gradient(170deg,#fdf1f0,#f9e4e0)}
+.qm2-fortune-card img{width:50px;height:50px;object-fit:cover;border-radius:50%;mix-blend-mode:multiply}
+.qm2-fortune-card b{font:700 16px "STKaiti","KaiTi",serif;letter-spacing:2px;margin-top:5px}
+.qm2-fortune-dir{font:600 13px "STKaiti","KaiTi",serif;letter-spacing:2px;color:#4a3820}
+.qm2-fortune-card small{font-size:9.5px;letter-spacing:.5px;color:#8a6a35;text-align:center;line-height:1.5}
+.qm2-fortune-card i{width:5px;height:5px;border-radius:50%;background:#c96f52;margin-top:5px}
+
+/* reading detail */
+.qm2-reading-card h4{font:700 16px "STKaiti","KaiTi",serif;letter-spacing:2px;color:#8e2418;margin:14px 0 6px}
+.qm2-reading-card h4:first-child{margin-top:0}
+.qm2-reading-card h4 small{font-size:11px;color:#a08a5f;letter-spacing:1px}
+.qm2-reading-card .qm-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.qm2-reading-card .qm-top label{font-size:12.5px;letter-spacing:1.5px;color:#8a6a35}
+.qm2-reading-card #qm-topic{background:#fffdf6;border:1px solid #d9bd83;border-radius:8px;
+  padding:7px 9px;color:#3d2c17;font-size:14px;min-width:0}
+#panel-qimen .qm2-reading-card #qm-reading,#panel-qimen .qm2-reading-card #qm-focus{
+  font-size:13.5px;line-height:1.85;color:#4a3820;white-space:pre-line}
+.qm2-reading-card #qm-reading b,.qm2-reading-card #qm-focus b{color:#8e2418}
+.qm2-reading-card #qm-focus section{border-top:1px solid #eeddbe;padding:8px 0}
+.qm2-reading-card .qm-guide{border-block:1px solid #eeddbe;padding:6px 0;font-size:12.5px;color:#6b5636}
+.qm2-reading-card .qm-guide summary{cursor:pointer;letter-spacing:1px;color:#8a6a35}
+#panel-qimen .qm2-reading-card .qm-link{color:#a53c2c;border-bottom:1px dotted #c96f52;
+  background:none;border-top:0;border-inline:0;padding:1px 0;font:inherit;cursor:pointer}
+#panel-qimen .qm2-reading-card #qm-tags{display:flex;flex-wrap:wrap;gap:6px}
+#panel-qimen .qm2-reading-card .qm-tag{font:inherit;font-size:12.5px;border:1px solid #d9bd83;
+  background:#fffdf6;color:#4a3820;padding:5px 9px;border-radius:99px;cursor:pointer;min-height:34px}
+#panel-qimen .qm2-reading-card .qm-tag[aria-pressed="true"]{color:#a53c2c;border-color:#c96f52;background:#fbe9d7}
+#panel-qimen .qm2-reading-card #qm-rule{margin-top:9px;padding:10px 12px;background:#fffdf6;
+  border:1px solid #e3cf9f;border-left:3px solid #a53c2c;border-radius:10px;
+  font-size:13px;line-height:1.8;color:#4a3820;white-space:pre-line}
+#panel-qimen .qm2-reading-card #qm-rule:empty{display:none}
+.qm2-reading-card .qm-note{font-size:11px;color:#a08a5f;letter-spacing:1px}
+
+/* existing AI banner style (same as liuyao2/meihua2) */
+#panel-qimen .qm2-ai{display:block;width:100%;padding:0;border:0;background:none;margin:2px auto 4px;cursor:pointer}
+#panel-qimen .qm2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.qm2-note{margin:0 2px 8px;font-size:11px;letter-spacing:1px;color:#a08a5f}
+.qm2-reading-card .qm-layout{display:block}
+
+#panel-qimen .qm2-grid-card #qm-board{border:0;outline:0;background:none}
+#panel-qimen .qm2-reading-card #qm-detail strong,#panel-qimen .qm2-reading-card #qm-detail b{color:#8e2418}
+#panel-qimen .qm2-reading-card h4{color:#8e2418}
+#panel-qimen .qm2-reading-card #qm-reading{background:#fffdf6;border:1px solid #e3cf9f;
+  border-left:3px solid #a53c2c;border-radius:10px;padding:11px 12px}
+#panel-qimen .qm2-reading-card .qm-guide{background:none;border:0;border-block:1px solid #eeddbe;border-radius:0}
+#panel-qimen .qm2-grid-card .qm-cell{line-height:1.35}
+.qm2-cast textarea{height:42px;min-height:42px}
+.qm2-cast :is(input,select){min-height:38px}
+.qm2-cast #qm-submit{padding:9px 14px}
+.qm2-cast #qm-now{min-height:32px}

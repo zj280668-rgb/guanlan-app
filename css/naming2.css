@@ -1,0 +1,193 @@
+/* Baby naming assembled from approved mockup (naming A): decoration cropped
+   from the mockup into assets/naming2/ (hero landscape, whole-card
+   backgrounds under a paper veil, bamboo/leaf/book ornaments), layout
+   follows the mockup, five-tab dock and AI banner are the existing site
+   ones. The feature does not exist yet: every name/score below is
+   placeholder sample data, labelled 示例数据 on the page. */
+#panel-naming{max-width:720px;margin:0 auto;color:#3d2c17}
+body:has(#panel-naming.active) .scroll-art{display:none}
+body:has(#panel-naming.active) #mast #brand{display:none}
+body:has(#panel-naming.active) #mast{justify-content:flex-end}
+
+/* hero: landscape + 观澜阁 calligraphy cropped from the mockup, full bleed */
+.nm2-hero{position:relative;margin:0 -3.8% 10px}
+.nm2-hero>img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(black 88%,transparent);
+  mask-image:linear-gradient(black 88%,transparent)}
+.nm2-back{position:absolute;left:3.8%;top:34px;z-index:2;width:26px;height:26px;
+  border:1px solid #d9bd83;border-radius:50%;background:#fffaf0d9;color:#8a6a35;
+  font-size:17px;line-height:1;cursor:pointer}
+
+/* surname card: whole-card mockup crop as background under a paper veil */
+.nm2-card{position:relative;overflow:hidden;margin:0 0 12px;padding:12px 14px 13px;
+  border:1px solid #c9a45c;border-radius:14px;color:#3d2c17;
+  background:
+    linear-gradient(172deg,rgba(255,250,240,.965),rgba(248,239,219,.945) 55%,rgba(248,239,219,.97)),
+    url(../assets/naming2/card-surname.webp) center/cover no-repeat;
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14}
+.nm2-card::before{content:"";position:absolute;left:0;bottom:0;width:20%;height:52%;
+  background:url(../assets/naming2/bamboo-l.webp) left bottom/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.45;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,black 30%,transparent),linear-gradient(transparent,black 45%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,black 30%,transparent),linear-gradient(transparent,black 45%);
+  mask-composite:intersect}
+.nm2-cardhead{position:relative;z-index:1;display:flex;align-items:center;gap:8px}
+.nm2-book{width:27px;height:auto;mix-blend-mode:multiply;flex:none}
+.nm2-cardhead h2{margin:0;font:700 20px/1.2 var(--brush);letter-spacing:3px;color:#33240f}
+.nm2-cardhead h2 i{display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:#b5341f;margin-left:4px;vertical-align:2px}
+.nm2-verse{margin-left:auto;text-align:right;font-size:10.5px;line-height:1.55;
+  letter-spacing:2px;color:#6b5636}
+.nm2-sprig{width:30px;height:auto;mix-blend-mode:multiply;flex:none;opacity:.9}
+
+/* surname input row */
+.nm2-inputrow{position:relative;z-index:1;display:flex;align-items:center;gap:8px;
+  margin-top:11px;padding:7px 8px 7px 4px;border:1px solid #c9a45c;border-radius:12px;
+  background:rgba(255,253,246,.88)}
+.nm2-big{position:relative;flex:none;width:58px;height:46px;display:grid;place-items:center;
+  font:400 36px/1 var(--brush);color:#241a0e}
+.nm2-big::before{content:"";position:absolute;left:6px;top:0;width:46px;height:46px;border:1.5px solid #d9bd83;
+  border-radius:50%;opacity:.75;
+  -webkit-mask-image:linear-gradient(115deg,black 55%,transparent 78%);
+  mask-image:linear-gradient(115deg,black 55%,transparent 78%)}
+.nm2-inputrow input{flex:1;min-width:0;border:0;outline:0;background:none;
+  border-left:1px solid #d9bd83;padding:8px 2px 8px 12px;
+  font:15px "STKaiti","KaiTi",serif;letter-spacing:2px;color:#33240f}
+.nm2-inputrow input::placeholder{color:#a08a5f;font-size:13px;letter-spacing:0}
+.nm2-clear{flex:none;border:0;background:none;color:#a08a5f;font-size:16px;
+  padding:4px 2px;cursor:pointer}
+.nm2-confirm{flex:none;border:0;border-radius:99px;padding:10px 15px;cursor:pointer;
+  background:linear-gradient(160deg,#2a5d47,#1c4634);color:#f4ecd8;
+  font:600 14px "STKaiti","KaiTi",serif;letter-spacing:2px;white-space:nowrap;
+  box-shadow:0 2px 7px #1c463440}
+.nm2-hint{position:relative;z-index:1;margin:7px 2px 0;font-size:11.5px;
+  letter-spacing:1px;color:#b5341f}
+.nm2-hint[hidden]{display:none}
+
+/* common surname chips */
+.nm2-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;
+  gap:5px;margin-top:12px;padding-left:56px}
+.nm2-chips>span{font-size:11.5px;letter-spacing:0;color:#6b5636;margin-left:-56px;width:52px;white-space:nowrap}
+.nm2-chips button{flex:none;width:33px;padding:4px 0;border:1px solid #d9bd83;
+  border-radius:99px;background:rgba(255,253,246,.9);color:#5d4630;cursor:pointer;
+  font:13.5px "STKaiti","KaiTi",serif}
+.nm2-chips button.on{background:#2a5d47;border-color:#2a5d47;color:#f4ecd8}
+.nm2-chips .nm2-more{width:auto;padding:4px 8px;font-size:12.5px;letter-spacing:1px}
+.nm2-extra[hidden]{display:none}
+
+/* gender + birth date row */
+.nm2-meta{display:flex;align-items:center;gap:4px;margin:0 0 14px}
+.nm2-meta>span{font-size:11px;letter-spacing:0;color:#5d4630;flex:none}
+.nm2-seg{flex:none;display:inline-flex;align-items:center;gap:3px;padding:6px 7px;
+  border:1px solid #d9bd83;border-radius:99px;background:rgba(255,253,246,.9);
+  color:#5d4630;font:12px "STKaiti","KaiTi",serif;letter-spacing:0;cursor:pointer;white-space:nowrap}
+.nm2-seg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.nm2-seg.on{background:linear-gradient(160deg,#2a5d47,#1c4634);border-color:#1c4634;color:#f4ecd8}
+.nm2-date{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px;
+  padding:6px 7px;border:1px solid #d9bd83;border-radius:10px;overflow:hidden;
+  background:rgba(255,253,246,.9);color:#33240f;font-size:10.5px;letter-spacing:0;
+  white-space:nowrap;cursor:pointer}
+.nm2-date svg{width:12px;height:12px;fill:none;stroke:#8a6a35;stroke-width:1.5;flex:none}
+.nm2-date b{font-weight:500}
+.nm2-date i{margin-left:auto;font-style:normal;color:#8a6a35}
+.nm2-date input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* section head */
+.nm2-secthead{position:relative;display:flex;align-items:flex-end;margin:0 2px 10px}
+.nm2-brush{position:absolute;left:-30px;top:-6px;width:42px;height:auto;
+  mix-blend-mode:multiply;opacity:.35;pointer-events:none}
+.nm2-secthead h3{position:relative;margin:0;font:400 27px/1.15 var(--brush);
+  letter-spacing:3px;color:#241a0e}
+.nm2-leaf{width:32px;height:auto;mix-blend-mode:multiply;margin:0 0 3px 2px}
+.nm2-sample{flex:none;margin-bottom:6px;font-size:9.5px;letter-spacing:1px;color:#8e2418;
+  border:1px solid #c98a7a;border-radius:99px;padding:1px 6px;background:#fff6ec}
+.nm2-secthead small{position:absolute;left:2px;top:100%;margin-top:3px;
+  font-size:11px;letter-spacing:2px;color:#6b5636}
+.nm2-refresh{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;
+  border:0;background:none;color:#25634e;font:15px "STKaiti","KaiTi",serif;
+  letter-spacing:2px;cursor:pointer;padding:4px 0 14px}
+.nm2-refresh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.nm2-list{margin-top:22px}
+
+/* name cards: whole-card mockup crop as background under a paper veil */
+.nm2-name{position:relative;overflow:hidden;margin:0 0 11px;padding:11px 13px 10px 16px;
+  border:1px solid #c9a45c;border-radius:12px;color:#3d2c17;
+  background:
+    linear-gradient(172deg,rgba(255,250,240,.965),rgba(248,239,219,.945) 55%,rgba(248,239,219,.97)),
+    url(../assets/naming2/card-name.webp) center/cover no-repeat;
+  box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 10px #78521b14}
+.nm2-name::after{content:"";position:absolute;right:0;bottom:0;width:17%;height:72%;
+  background:url(../assets/naming2/bamboo-r.webp) right bottom/cover no-repeat;
+  mix-blend-mode:multiply;opacity:.75;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to left,black 35%,transparent),linear-gradient(transparent,black 40%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to left,black 35%,transparent),linear-gradient(transparent,black 40%);
+  mask-composite:intersect}
+.nm2-ribbon{position:absolute;left:0;top:0;z-index:2;width:31px;height:42px;
+  display:grid;place-items:start center;padding-top:7px;color:#fff8ea;
+  font:700 15px Georgia,serif;letter-spacing:.5px;
+  background:linear-gradient(180deg,#c9a45c,#a8843c);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.nm2-namerow{position:relative;z-index:1;display:flex;align-items:center;gap:9px;
+  margin-left:24px}
+.nm2-fullname{margin:0;font:400 31px/1.15 var(--brush);letter-spacing:4px;color:#241a0e;
+  white-space:nowrap}
+.nm2-pinyin{display:flex;flex-direction:column;font:11px/1.35 Georgia,serif;color:#6b5636}
+.nm2-score{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:3px;
+  padding:4px 10px;border:1px solid #d9bd83;border-radius:99px;
+  background:radial-gradient(ellipse at center,#fffaf0,#f3e5c3);
+  color:#25634e;font:700 19px/1.1 Georgia,serif}
+.nm2-score small{font:600 12px "STKaiti","KaiTi",serif}
+.nm2-score svg{width:11px;height:16px;fill:none;stroke:#b8934a;stroke-width:1.4;
+  stroke-linecap:round}
+.nm2-score svg:last-child{transform:scaleX(-1)}
+.nm2-fav{flex:none;border:0;background:none;padding:3px;cursor:pointer;color:#8a6a35}
+.nm2-fav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linejoin:round;display:block}
+.nm2-fav.on{color:#b5341f}
+.nm2-fav.on svg{fill:#b5341f}
+.nm2-dots{position:relative;z-index:1;display:flex;align-items:center;gap:6px;
+  margin:7px 0 0 24px}
+.nm2-dot{display:inline-flex;align-items:center;gap:5px;padding:2px 11px;
+  border:1px solid #e3cf9f;border-radius:99px;background:rgba(255,253,246,.85);
+  font-size:12.5px;color:#5d4630}
+.nm2-dot i{width:9px;height:9px;border-radius:50%}
+.nm2-dots>em{font-style:normal;color:#b8934a}
+.nm2-subscore{margin-left:auto;font-size:11.5px;letter-spacing:1px;color:#6b5636;
+  white-space:nowrap}
+.nm2-meaning{position:relative;z-index:1;margin:9px 0 0;padding:8px 11px;
+  border:1px solid #e3cf9f;border-radius:8px;background:rgba(247,239,219,.75)}
+.nm2-meaning p{margin:0;display:flex;gap:7px;font-size:11.5px;line-height:1.6;
+  letter-spacing:.5px;color:#4a3820}
+.nm2-meaning p+p{margin-top:4px;border-top:1px dashed #e3cf9f;padding-top:5px}
+.nm2-tag{flex:none;display:inline-flex;align-items:center;gap:4px;color:#25634e;
+  font-weight:600;letter-spacing:1px}
+.nm2-tag svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.nm2-detail-btn{margin-left:auto;flex:none;border:0;background:none;color:#25634e;
+  font:12.5px "STKaiti","KaiTi",serif;letter-spacing:1px;cursor:pointer;padding:0;
+  white-space:nowrap}
+.nm2-detail{margin-top:5px;border-top:1px dashed #e3cf9f;padding-top:5px;
+  font-size:12px;line-height:1.7;color:#6b5636;letter-spacing:.5px}
+.nm2-detail[hidden]{display:none}
+.nm2-empty{margin:0 2px 11px;padding:16px;border:1px dashed #c9a45c;border-radius:12px;
+  text-align:center;font-size:13px;letter-spacing:1px;color:#6b5636;
+  background:rgba(255,250,240,.8)}
+
+/* existing AI banner style (same as kline2) */
+#panel-naming .nm2-ai{display:block;width:100%;padding:0;border:0;background:none;
+  margin:2px auto 4px;cursor:pointer}
+#panel-naming .nm2-ai img{display:block;width:100%;height:auto;clip-path:inset(4% 0 9% round 10px)}
+.nm2-note{margin:0 2px;font-size:11px;letter-spacing:1px;color:#a08a5f;line-height:1.7}
+.nm2-back:focus-visible,.nm2-confirm:focus-visible,.nm2-seg:focus-visible,
+.nm2-chips button:focus-visible,.nm2-fav:focus-visible,.nm2-refresh:focus-visible{
+  outline:2px solid #25634e;outline-offset:2px}
+@media (max-width:430px){
+  .nm2-fullname{font-size:28px;letter-spacing:3px}
+  .nm2-confirm{padding:9px 11px;font-size:13px}
+  .nm2-inputrow input{font-size:14px;letter-spacing:1px}
+  .nm2-meta{gap:6px}
+}

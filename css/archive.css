@@ -1,0 +1,24 @@
+/* Archive assembled from approved mockup: decoration is image, data stays dynamic */
+#archiveHead,#archiveAdd{display:none}
+body.archive-mode #panel-mine .mineTop,
+body.archive-mode #panel-mine .themes,
+body.archive-mode #panel-mine #ai481,
+body.archive-mode #panel-mine #reportBanner,
+body.archive-mode #panel-mine .backup,
+body.archive-mode #panel-mine .mineTools>button{display:none!important}
+body.archive-mode #archiveHead{display:block;margin:0 -3.8%}
+body.archive-mode #archiveHead img,body.archive-mode #archiveAdd img{display:block;width:100%;height:auto}
+body.archive-mode #panel-mine #profiles27{padding:2px 4px;background:none;border:0;box-shadow:none}
+body.archive-mode #panel-mine #profiles27>.line27{padding:2px 6px 6px}
+body.archive-mode #panel-mine #profiles27>.line27 strong{font-size:13px;letter-spacing:2px}
+body.archive-mode #panel-mine #list27 .box26{
+ grid-template-columns:72px 1fr auto;gap:2px 10px;padding:14px 14px 12px!important;margin:0 0 10px;
+ background:linear-gradient(160deg,#fffaf0,#f7ecd7);border:1px solid #c9a45c;border-radius:10px;
+ box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d9bd83,0 3px 8px #78521b14}
+body.archive-mode #panel-mine #list27 .box26:before{width:66px;height:66px;border:2px solid #c9a45c;box-shadow:0 0 0 3px #f3e3bd}
+body.archive-mode #panel-mine #list27 b{font-size:19px;letter-spacing:2px;color:#3d2c17}
+body.archive-mode #panel-mine #list27 small{background:#8a6a35;color:#fff;border-radius:99px;padding:2px 9px;font-size:10px}
+body.archive-mode #panel-mine #list27 small:empty{display:none}
+body.archive-mode #panel-mine #list27 p{font-size:13px;color:#6b5636;margin-top:4px}
+body.archive-mode #archiveAdd{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+body.archive-mode #panel-mine .records{margin-top:4px}

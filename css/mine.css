@@ -1,0 +1,71 @@
+﻿body:has(#panel-mine.active) :is(#mast,.scroll-art,.footer),
+#panel-mine .pageBrush { display:none!important }
+body:has(#panel-mine.active) { background:var(--bg-primary) }
+body[data-theme=parchment]:has(#panel-mine.active) { background:#f8f1e4 }
+body[data-theme] #panel-mine.active {padding:0;max-width:600px;margin:auto}
+body[data-theme] #panel-mine > .card {
+  display:flex;flex-direction:column;gap:8px;margin:0;
+}
+#panel-mine .mineTop {position:relative;margin:0 -3.8%}
+#panel-mine :is(.mineTop,.mineArt,.themes) img {display:block;width:100%;height:auto}
+#panel-mine #mineLang {
+  position:absolute;right:1%;top:24%;width:10%;height:70%;
+  font-size:0;border:0;background:none!important;box-shadow:none;color:transparent;
+}
+#panel-mine .lacquer, #panel-mine #ai481, #panel-mine .mineTools > button {
+  margin:0;border:1px solid var(--edge);border-radius:10px;
+  box-shadow:0 2px 5px #78521b0a;background:var(--glass);
+}
+#panel-mine #profiles27 {padding:6px 10px}
+#panel-mine #profiles27 > .line27 {justify-content:flex-start;gap:6px}
+#panel-mine #profiles27 > .line27 strong {font-size:14px}
+#panel-mine #new27 {margin-left:auto;font-size:12px;min-height:28px}
+#panel-mine #profiles27 > p {font-size:10px!important;margin:4px 0 0!important}
+#panel-mine #list27 .box26 {
+  display:grid;grid-template-columns:34px 1fr auto;align-items:center;
+  gap:0 6px;padding:6px!important;margin:4px 0 0;
+}
+#panel-mine #list27 .box26:before {
+  content:"";grid-area:1/1/3/2;width:32px;height:32px;border-radius:50%;
+  background:center/cover url(../assets/avatar-male.webp);border:1px solid var(--edge);
+}
+#panel-mine #list27 [data-avatar=female]:before {background-image:url(../assets/avatar-female.webp)}
+#panel-mine #list27 .line27 {grid-area:1/2/2/4;justify-content:flex-start;gap:6px;padding-right:96px;flex-wrap:wrap}
+#panel-mine #list27 b {font-size:14px;overflow-wrap:anywhere}
+#panel-mine #list27 small {font-size:10px}
+#panel-mine #list27 p {grid-area:2/2/3/4;font-size:11px;overflow-wrap:anywhere}
+#panel-mine #list27 .tools27 {grid-area:1/3;gap:1px;margin:0}
+#panel-mine #list27 .action27 {font-size:0;gap:0;padding:5px;width:31px;background:none;border:0;box-shadow:none}
+#panel-mine .mineTools {display:contents}
+#panel-mine .records {padding:0 11px}
+#panel-mine .records[open] {padding-bottom:10px}
+#panel-mine .mineTools > button, #panel-mine .records summary,
+#panel-mine #ai481 > summary, #panel-mine .backup {
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+  min-height:42px;padding:0 11px;gap:8px;list-style:none;
+  font:600 14px/1.5 var(--serif);letter-spacing:1px;color:var(--head);
+}
+#panel-mine .records summary,#panel-mine #ai481 > summary {padding:0}
+#panel-mine #ai481 {padding:0 11px}
+#panel-mine #ai481[open] {padding-bottom:12px}
+#panel-mine .emblem {width:20px;height:20px;color:var(--gold);flex:none}
+#panel-mine :is(.records,#ai481) > summary:after,
+#panel-mine .mineTools > button:last-child:after {
+  content:"";width:7px;height:7px;border:solid var(--gold);border-width:1px 1px 0 0;
+  margin:0 4px 0 auto;transform:rotate(45deg)
+}
+#panel-mine details[open] > summary:after {transform:rotate(135deg)}
+#panel-mine .themes, #panel-mine button.mineArt, #panel-mine #reportBanner,
+#panel-mine .mineTools > button.mineArt {
+  position:relative;display:block;width:100%;margin:0;padding:0;min-height:0;
+  border:none;background:none;box-shadow:none;border-radius:0;backdrop-filter:none;
+}
+#panel-mine .mineArt:before,#panel-mine .mineArt:after {display:none}
+#panel-mine #palette {position:absolute;inset:18% 2.1% 1%;gap:1.7%;display:flex}
+#panel-mine #palette button {
+  flex:1;height:100%;min-height:0;background:none;border:none;box-shadow:none;
+  font-size:0;border-radius:5px;transform:none;
+}
+#panel-mine #palette button.active {outline:2px solid #b7812c;outline-offset:-1px}
+
+

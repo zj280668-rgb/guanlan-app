@@ -1,0 +1,14 @@
+{
+  "name": "guanlan",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/smoke.cjs && node tests/features.cjs",
+    "gallery": "node tests/gallery.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "esbuild": "0.28.2"
+  }
+}
