@@ -371,7 +371,7 @@
         )
         .join("")}</div>
       <button class="exAI" data-reading><img src="assets/explore2/aibanner.webp" width="947" height="180" alt="${L("AI 深度解读", "AI reading")}"></button>
-      <button class="exIdea lacquer" data-slip><img src="assets/lot.svg" width="42" height="49" alt=""><span>${L("每日一签", "Daily lot")}<small>${L("宜　静心自省", "Take a moment to reflect")}</small></span>›</button>
+      <button class="exIdea lacquer" data-slip><img src="assets/lot.webp" width="30" height="65" style="object-fit:contain" alt=""><span>${L("每日一签", "Daily lot")}<small>${L("宜　静心自省", "Take a moment to reflect")}</small></span>›</button>
       </div>
       <dialog class="exDialog"><form method="dialog"><button aria-label="${L("关闭", "Close")}">×</button></form><strong></strong><p></p><button data-alt hidden></button>
       <div>${["parchment", "light", "ink"].map((v, i) => `<button data-pref="${v}">${L(["宣纸", "青黛", "玄黑"], ["Paper", "Jade", "Ink"])[i]}</button>`).join("")}<button data-pref="lang">${L("EN", "中文")}</button></div></dialog>`;

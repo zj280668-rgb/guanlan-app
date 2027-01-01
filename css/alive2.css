@@ -1,0 +1,44 @@
+/* 活气2：开屏仪式 / 福运树 / 每日海报 */
+#alive2-open{position:fixed;inset:0;z-index:9999;background:#f3ead8;overflow:hidden;font-family:"Songti SC","STSong",serif;color:#3a2c1c;transition:opacity .6s}
+#alive2-open.gone{opacity:0;pointer-events:none}
+#alive2-open .ao-bg{position:absolute;inset:0;width:100%;height:62%;object-fit:cover;object-position:top}
+#alive2-open .ao-incense{position:absolute;left:0;right:0;bottom:0;width:100%;height:24%;object-fit:cover;object-position:50% 25%;opacity:.95}
+#alive2-open .ao-smoke{position:absolute;left:20%;bottom:18%;width:60%;height:55%;background:radial-gradient(ellipse at center,rgba(255,255,255,.75),transparent 65%);filter:blur(18px);animation:aoSmoke 3s ease-in-out infinite alternate}
+@keyframes aoSmoke{from{transform:translate(-4%,2%) scale(1);opacity:.5}to{transform:translate(5%,-4%) scale(1.15);opacity:.95}}
+#alive2-open .ao-card{position:absolute;left:50%;top:56%;transform:translate(-50%,12px);width:min(86vw,360px);background:rgba(255,252,244,.92);border:1px solid #c9a45c;border-radius:18px;padding:16px 18px;text-align:center;box-shadow:0 12px 40px rgba(90,60,20,.25);opacity:0;transition:all .8s .2s}
+#alive2-open.reveal .ao-card{opacity:1;transform:translate(-50%,0)}
+#alive2-open .ao-card h2{margin:0 0 4px;font-size:22px;letter-spacing:.2em}
+#alive2-open .ao-date{font-size:13px;color:#8a6d3b}
+#alive2-open .ao-score{font-size:44px;color:#9a7422;line-height:1.1;margin:6px 0}
+#alive2-open .ao-score small{font-size:14px}
+#alive2-open .ao-yiji{font-size:14px;line-height:1.7;text-align:left}
+#alive2-open .ao-yiji b{color:#7a5a1e}
+#alive2-open .ao-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:2;background:rgba(255,252,244,.85);border:1px solid #c9a45c;border-radius:999px;padding:6px 14px;font-size:13px;color:#6b4f1d}
+#alive2-tree{margin:14px 16px;background:rgba(255,252,244,.94);border:1px solid #d8bd82;border-radius:20px;padding:14px 16px;font-family:"Songti SC","STSong",serif;color:#3a2c1c;box-shadow:0 6px 24px rgba(120,90,40,.12)}
+#alive2-tree .at-head{display:flex;justify-content:space-between;align-items:baseline}
+#alive2-tree h3{margin:0;font-size:21px;letter-spacing:.12em}
+#alive2-tree .at-leaves{font-size:13px;color:#7a5a1e}
+#alive2-tree .at-stage{font-size:13px;color:#8a6d3b;margin:2px 0 8px}
+#alive2-tree .at-imgwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid #e3cf9f;height:215px;background:#efe6d0}
+#alive2-tree .at-imgwrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s,filter 1s;transform-origin:50% 90%}
+#alive2-tree .at-drop{position:absolute;top:-10px;font-size:18px;animation:atDrop 1s ease-in forwards;pointer-events:none}
+@keyframes atDrop{to{transform:translateY(190px);opacity:0}}
+#alive2-tree .at-bar{height:8px;background:#eadfc2;border-radius:99px;margin:10px 0 4px;overflow:hidden}
+#alive2-tree .at-bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a45c,#7fa05a);border-radius:99px;transition:width .8s}
+#alive2-tree .at-week{display:flex;gap:6px;margin:10px 0}
+#alive2-tree .at-week span{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:10px;background:#f4ecd8;color:#9a855c}
+#alive2-tree .at-week span.done{background:#dce8cf;color:#4c6b34}
+#alive2-tree .at-week span.today{outline:1.5px solid #c9a45c}
+#alive2-tree .at-btns{display:flex;gap:10px}
+#alive2-tree button{flex:1;border:0;border-radius:999px;padding:12px 8px;font-size:15px;letter-spacing:.08em;cursor:pointer}
+#alive2-tree .at-water{background:linear-gradient(135deg,#d9b96a,#b98f3e);color:#fff8ea}
+#alive2-tree .at-water:disabled{opacity:.55}
+#alive2-tree .at-poster{background:#fff;border:1px solid #c9a45c;color:#7a5a1e}
+#alive2-poster-modal{position:fixed;inset:0;z-index:9998;background:rgba(40,30,16,.72);display:none;align-items:center;justify-content:center;padding:18px}
+#alive2-poster-modal.on{display:flex}
+#alive2-poster-modal .ap-box{max-width:340px;width:100%;text-align:center}
+#alive2-poster-modal img{width:100%;border-radius:14px;box-shadow:0 16px 50px rgba(0,0,0,.4)}
+#alive2-poster-modal .ap-btns{display:flex;gap:10px;margin-top:12px}
+#alive2-poster-modal a,#alive2-poster-modal button{flex:1;padding:12px;border-radius:999px;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+#alive2-poster-modal a{background:linear-gradient(135deg,#d9b96a,#b98f3e);color:#fff8ea}
+#alive2-poster-modal button{background:#fff8ea;color:#6b4f1d}

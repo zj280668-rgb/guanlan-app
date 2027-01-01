@@ -1,0 +1,59 @@
+/* 活气层：仪式感 / 记忆 / 人味 / 声音触感（不改算法） */
+#alive-memory{margin:10px 14px 2px;padding:12px 14px;border:1px solid rgba(166,124,62,.45);border-radius:14px;
+ background:linear-gradient(135deg,rgba(255,252,244,.92),rgba(246,236,214,.82));color:#4a3a22;
+ font-family:var(--serif,serif);box-shadow:0 4px 18px rgba(120,90,40,.10)}
+#alive-memory .am-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#alive-memory .am-hello{font-size:16px;font-weight:600;letter-spacing:.06em}
+#alive-memory .am-hello small{font-size:12px;font-weight:400;color:#8a6d3b;margin-left:6px;letter-spacing:0}
+#alive-sound{flex:none;border:1px solid rgba(166,124,62,.5);background:rgba(255,255,255,.55);color:#6d5326;
+ border-radius:999px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer}
+#alive-memory .am-score{margin-top:6px;font-size:13px;color:#6d5326}
+#alive-memory .am-score b{font-size:17px;color:#9a6b1f}
+#alive-memory .am-up{color:#2e7d4f}#alive-memory .am-down{color:#b03a2e}#alive-memory .am-flat{color:#8a6d3b}
+#alive-memory .am-quote{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(166,124,62,.4);
+ font-size:14px;line-height:1.65;color:#3d2f1a}
+#alive-memory .am-quote i{font-style:normal;color:#a67c3e;font-size:12px;letter-spacing:.15em;margin-right:6px}
+body[data-theme="ink"] #alive-memory{background:linear-gradient(135deg,rgba(38,34,26,.94),rgba(28,25,19,.9));color:#e8dcc0;border-color:rgba(198,158,90,.5)}
+body[data-theme="ink"] #alive-memory .am-quote{color:#f0e4c8}
+body[data-theme="ink"] #alive-memory .am-score{color:#cbb27e}
+body[data-theme="ink"] #alive-sound{background:rgba(255,255,255,.08);color:#e8dcc0}
+
+/* 仪式遮罩 */
+#alive-ritual{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+ background:radial-gradient(ellipse at 50% 42%,rgba(250,243,225,.97),rgba(238,226,198,.96) 70%);
+ opacity:0;pointer-events:none;transition:opacity .35s ease}
+#alive-ritual.on{opacity:1;pointer-events:auto}
+#alive-ritual .ar-stage{position:relative;width:190px;height:190px;display:flex;align-items:center;justify-content:center}
+#alive-ritual .ar-compass{position:absolute;inset:0;border-radius:50%;border:2px solid #a67c3e;
+ background:repeating-conic-gradient(from 0deg,rgba(166,124,62,.55) 0 1.5deg,transparent 1.5deg 15deg);
+ -webkit-mask:radial-gradient(circle,transparent 58%,#000 59%,#000 72%,transparent 73%);
+ mask:radial-gradient(circle,transparent 58%,#000 59%,#000 72%,transparent 73%);
+ animation:ar-spin 2.4s cubic-bezier(.2,.7,.3,1) both}
+#alive-ritual .ar-ring{position:absolute;inset:26px;border-radius:50%;border:1px solid rgba(166,124,62,.7);
+ border-top-color:#8a5a14;border-bottom-color:#8a5a14;animation:ar-spin-rev 2s cubic-bezier(.2,.7,.3,1) both}
+#alive-ritual .ar-core{font-size:52px;color:#8a5a14;font-family:var(--serif,serif);animation:ar-pulse 1s ease-in-out infinite alternate}
+#alive-ritual .ar-tube{font-size:84px;transform-origin:50% 85%;animation:ar-shake .16s ease-in-out infinite alternate}
+#alive-ritual .ar-cloud{position:absolute;left:50%;top:50%;width:230px;height:74px;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);filter:blur(6px)}
+#alive-ritual .ar-cloud.c1{animation:ar-cloud-l 2s ease both}
+#alive-ritual .ar-cloud.c2{animation:ar-cloud-r 2s ease both}
+#alive-ritual .ar-text{font-family:var(--serif,serif);font-size:18px;letter-spacing:.35em;text-indent:.35em;color:#5c451f}
+#alive-ritual .ar-sub{font-family:var(--serif,serif);font-size:13px;color:#8a6d3b;letter-spacing:.12em}
+#alive-ritual .ar-skip{border:1px solid rgba(166,124,62,.6);background:transparent;color:#6d5326;border-radius:999px;
+ padding:6px 18px;font-size:13px;font-family:var(--serif,serif);cursor:pointer}
+@keyframes ar-spin{from{transform:rotate(0)}to{transform:rotate(300deg)}}
+@keyframes ar-spin-rev{from{transform:rotate(0)}to{transform:rotate(-220deg)}}
+@keyframes ar-pulse{from{transform:scale(.94);opacity:.75}to{transform:scale(1.05);opacity:1}}
+@keyframes ar-shake{from{transform:rotate(-7deg) translateX(-3px)}to{transform:rotate(7deg) translateX(3px)}}
+@keyframes ar-cloud-l{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(-135%,-62%);opacity:0}}
+@keyframes ar-cloud-r{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(35%,-38%);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ #alive-ritual .ar-compass,#alive-ritual .ar-ring,#alive-ritual .ar-tube,#alive-ritual .ar-core{animation-duration:.01s}
+}
+
+/* 结果页人话总结 */
+.alive-summary{margin:0 0 12px;padding:11px 14px;border-left:3px solid #a67c3e;border-radius:0 12px 12px 0;
+ background:linear-gradient(90deg,rgba(246,236,214,.9),rgba(255,252,244,.55));color:#3d2f1a;
+ font-family:var(--serif,serif);font-size:15px;line-height:1.7;text-align:left}
+.alive-summary i{font-style:normal;color:#a67c3e;font-size:12px;letter-spacing:.15em;display:block;margin-bottom:2px}
+body[data-theme="ink"] .alive-summary{background:linear-gradient(90deg,rgba(56,48,32,.9),rgba(38,34,26,.5));color:#f0e4c8}
