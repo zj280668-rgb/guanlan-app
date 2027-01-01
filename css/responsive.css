@@ -1,0 +1,88 @@
+/* Responsive alignment layer (2027-01-01): one column width per page,
+   every stacked block shares the same left/right edge at desktop and
+   phone widths. Loaded last; only geometry, no colours or artwork. */
+@media screen {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  img, svg, canvas, video { max-width: 100%; }
+
+  /* Container: centred, one max width for every page */
+  body .main-container {
+    width: 100%;
+    max-width: 1000px !important; /* home was 900, others 1000 */
+    margin-inline: auto;
+    padding-inline: clamp(14px, 3.6vw, 52px);
+  }
+  body .tab-panel { width: 100%; margin-inline: auto; }
+  /* Page column widths (mockup columns, centred in the container) */
+  body #panel-home { max-width: 720px; }
+  body #panel-mine, body #panel-more { max-width: 600px; }
+  body[data-theme] #panel-hepan { max-width: none !important; } /* was 880, others 896 */
+
+  /* No block may bleed past its page column */
+  body .tab-panel > *,
+  body #directory > *,
+  body #choices > * { max-width: 100%; }
+  body #ziweiHead, body #liuyaoHead, body #chengguHead, body #dreamHead,
+  body #panel-mine .mineTop, body #directory .exBar {
+    margin-inline: 0 !important;
+    width: 100%;
+  }
+  body .ly2-chips { margin-inline: 0; }
+
+  /* Home stack: sky / fortune / memory / tree / gates / verse /
+     personal / tools all flush with the 720px column edges */
+  body #panel-home #sky,
+  body #panel-home #todayGlass,
+  body #panel-home #alive-memory,
+  body #panel-home #alive2-tree,
+  body #panel-home #choices {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+  /* Gate cards sit 1.5% inside their artwork; bleed the map by that
+     much so the visible cards align with the personal cards below. */
+  body #panel-home #choices .gateMap {
+    width: 103.1%;
+    max-width: none;
+    margin-inline: -1.55%;
+  }
+  body #panel-home #choices .personal,
+  body #panel-home #choices .extras,
+  body #panel-home #choices .ht-head {
+    width: 100%;
+    margin-inline: 0;
+  }
+  /* Verse banner was capped at 460px on desktop, full-bleed on phone */
+  body #panel-home #choices .verse {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 14px 0 24px !important;
+  }
+  /* Equal-width card rows */
+  body #panel-home #choices .personal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body #panel-home #choices .personal button,
+  body #panel-home #choices .extras button { min-width: 0; }
+
+  /* Wide content scrolls inside its card, never the page */
+  body .tab-panel table { max-width: 100%; }
+  body .tab-panel :is(.table-wrap, .chart-wrap) { overflow-x: auto; }
+
+  /* Bottom nav: full-width bar, five tabs centred on the column */
+  body #dock {
+    left: 0; right: 0; width: 100%;
+    transform: none; /* base rule centres with left:50% + translateX(-50%) */
+    margin-inline: auto;
+    padding-inline: max(0px, calc(50% - 335px));
+  }
+  body #dock button { flex: 1 1 0; min-width: 0; }
+
+  @media (max-width: 600px) {
+    body .main-container { padding-inline: 14px; }
+    body #panel-home, body #panel-mine, body #panel-more { max-width: none; }
+    body #dock { padding-inline: 0; }
+  }
+}
