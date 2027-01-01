@@ -1,4 +1,4 @@
-const cacheName="guanlan-home2-v4";
+const cacheName="guanlan-home2-v5";
 const files=[
   "./",
   "index.html",
@@ -353,6 +353,7 @@ const files=[
   "css/quiz2.css",
   "css/relation2.css",
   "css/sign2.css",
+  "css/themes.css",
   "css/wallpaper2.css",
   "css/xuan.css",
   "css/zeri2.css",
