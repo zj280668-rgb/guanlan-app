@@ -892,7 +892,7 @@ html:lang(zh) body[data-theme="parchment"]:has(#panel-bazi.active) {
   }
 
 }
-html:lang(zh) body[data-theme="parchment"] #panel-bazi:has(.viewChart) {
+html:lang(zh) body:is([data-theme="parchment"],[data-theme="ink"]) #panel-bazi:has(.viewChart) {
   max-width: 880px;
   & .pageBrush {
     height: 96px;
@@ -1543,7 +1543,7 @@ html:lang(zh) body[data-theme="parchment"]:has(#panel-bazi.active .viewChart) {
       0 2px 5px #74502220;
   }
 }
-html:lang(zh) body[data-theme="parchment"] #panel-bazi:has(.viewChart) {
+html:lang(zh) body:is([data-theme="parchment"],[data-theme="ink"]) #panel-bazi:has(.viewChart) {
   & .bzSummary {
     grid-template-columns: 1.7fr 1fr;
   }
@@ -1640,7 +1640,7 @@ html:lang(zh) body[data-theme="parchment"] #panel-bazi:has(.viewChart) {
     }
   }
 }
-html:lang(zh) body[data-theme="parchment"] #panel-bazi:has(.viewChart) {
+html:lang(zh) body:is([data-theme="parchment"],[data-theme="ink"]) #panel-bazi:has(.viewChart) {
   & .bzCurve {
     display: block;
     position: relative;

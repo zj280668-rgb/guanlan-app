@@ -346,6 +346,7 @@
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = W * dpr; canvas.height = H * dpr;
     const ctx = canvas.getContext("2d");
+    const inkChart = document.body.dataset.theme === "ink";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const seg = SEG[currentKey];
@@ -362,7 +363,7 @@
     const x = (i) => 2 + step * (i + 0.5);
 
     ctx.font = "9px Georgia,serif";
-    ctx.fillStyle = "#8a6a35";
+    ctx.fillStyle = inkChart ? "#dfbd82" : "#8a6a35";
     ctx.textAlign = "left";
     for (let g = 0; g <= 3; g++) {
       const v = lo + (hi - lo) * g / 3, yy = y(v);
@@ -374,14 +375,14 @@
     const volMax = Math.max(...data.map((c) => c.vol));
     data.forEach((c, i) => {
       const h = c.vol / volMax * (volH - 4);
-      ctx.fillStyle = c.close >= c.open ? "rgba(122,46,79,.38)" : "rgba(95,122,106,.42)";
+      ctx.fillStyle = inkChart ? (c.close >= c.open ? "#d6a45d88" : "#98543899") : c.close >= c.open ? "rgba(122,46,79,.38)" : "rgba(95,122,106,.42)";
       ctx.fillRect(x(i) - step * 0.3, 6 + plotH + volH - h, step * 0.6, h);
     });
     /* MA lines under candles */
     [[5, "rgba(91,42,74,.75)"], [20, "rgba(168,132,60,.8)"], [60, "rgba(95,122,106,.7)"]]
       .forEach(([n, color]) => {
         const line = maLine(seg, data, n);
-        ctx.strokeStyle = color; ctx.lineWidth = 1;
+        ctx.strokeStyle = inkChart ? ({5:"#ffe5a6",20:"#c99047",60:"#996d53"})[n] : color; ctx.lineWidth = 1;
         ctx.beginPath();
         line.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
         ctx.stroke();
@@ -389,7 +390,7 @@
     /* candles */
     data.forEach((c, i) => {
       const up = c.close >= c.open;
-      const color = seg.future ? "rgba(138,106,53,.75)"
+      const color = inkChart ? (seg.future ? "#b7a385" : up ? "#efc070" : "#d47652") : seg.future ? "rgba(138,106,53,.75)"
         : up ? "#7a2e4f" : "#5f7a6a";
       ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x(i), y(c.hi)); ctx.lineTo(x(i), y(c.lo)); ctx.stroke();
@@ -404,7 +405,7 @@
     ctx.setLineDash([3, 3]);
     ctx.beginPath(); ctx.moveTo(2, ly); ctx.lineTo(plotW + 2, ly); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#5b2a4a";
+    ctx.fillStyle = inkChart ? "#98692c" : "#5b2a4a";
     const tag = fmt(seg.end), tw = ctx.measureText(tag).width + 12;
     const tx = Math.min(plotW - tw + 2, Math.max(2, x(tagIdx) - tw - 4));
     ctx.beginPath();
@@ -412,7 +413,7 @@
     ctx.fill();
     ctx.fillStyle = "#fff3df"; ctx.textAlign = "center";
     ctx.fillText(tag, tx + tw / 2, Math.max(2, ly - 20) + 11);
-    ctx.fillStyle = "#5b2a4a";
+    ctx.fillStyle = inkChart ? "#98692c" : "#5b2a4a";
     ctx.beginPath(); ctx.arc(x(tagIdx), ly, 2.6, 0, 7); ctx.fill();
     /* hover marker */
     if (hover >= 0 && data[hover]) {
@@ -422,7 +423,7 @@
       ctx.fillStyle = "#fffaf0"; ctx.fill(); ctx.stroke();
     }
     /* year labels */
-    ctx.fillStyle = "#8a6a35"; ctx.textAlign = "center";
+    ctx.fillStyle = inkChart ? "#dfbd82" : "#8a6a35"; ctx.textAlign = "center";
     const labelEvery = seg.years.length > 6 ? Math.ceil(seg.years.length / 4) : 1;
     seg.years.forEach((yr, i) => {
       if (i % labelEvery && i !== seg.years.length - 1) return;
@@ -562,6 +563,9 @@
   window.addEventListener("resize", () => {
     if (panel.classList.contains("active")) draw();
   });
+  new MutationObserver(() => {
+    if (panel.classList.contains("active")) requestAnimationFrame(draw);
+  }).observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
   refresh(); /* 全程图 + 当前大运卡高亮（无档案时示例） */
 
   /* ---- explore page K-line entry opens this panel ---- */

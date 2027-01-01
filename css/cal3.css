@@ -4,7 +4,7 @@
 #panel-huangli .wearGuide summary {display:block;text-align:center;font:12px/2.2 var(--serif);cursor:pointer}
 .wearArt {display:block;aspect-ratio:917/213;background:url(../assets/cal3/wear.webp) center 81.5%/100% auto}
 body[data-theme=parchment]:lang(zh):has(#panel-huangli.active) .scroll-art {display:none}
-body[data-theme=parchment]:lang(zh) #panel-huangli {
+body:is([data-theme=parchment],[data-theme=ink]):lang(zh) #panel-huangli {
  & .pageBrush,& #almanacDate,& .wearTitle {display:none}
  & .card:first-of-type {container-type:inline-size}
  & #calHero {display:block;color:#513720;font-family:var(--serif)}
